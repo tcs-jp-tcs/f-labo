@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mexico City GP Race</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:Arial,"Helvetica Neue",sans-serif;width:100vw;height:100vh;overflow:hidden}
+#fit{position:absolute;top:50%;left:50%;transform-origin:0 0}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff}
+.page{position:absolute;inset:0;opacity:0}
+.navy{background:linear-gradient(#0d1424,#0a0f1c)}.black{background:#0a0a0a}
+.hk{position:absolute;left:0;right:0;top:90px;text-align:center;color:#e10600;font-size:40px;font-weight:700;letter-spacing:.16em}
+.ht{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:96px;font-weight:700}
+.hs{position:absolute;left:0;right:0;top:262px;text-align:center;color:#c8ccd4;font-size:40px;font-weight:700;letter-spacing:.14em}
+.hr{position:absolute;left:0;right:0;top:312px;text-align:center;color:#e10600;font-size:40px;font-weight:700;letter-spacing:.1em}
+.foot{position:absolute;left:0;right:0;top:1810px;text-align:center;color:#9aa0ac;font-size:36px;letter-spacing:.12em}
+.chk{position:absolute;left:0;right:0;bottom:0;height:24px;background:repeating-linear-gradient(90deg,#e10600 0 40px,#fff 40px 80px)}
+/* podium */
+.ped{position:absolute;background:linear-gradient(#e6e8ec,#9a9ea8);border-radius:6px 6px 0 0;color:#6b707a;font-weight:900;text-align:center;opacity:0}
+.ped span{display:block;font-size:84px;line-height:1;margin-top:14px}
+.card{position:absolute;opacity:0;background:linear-gradient(#1a2236,#0f1626);border:2px solid #2a3550;border-radius:14px 14px 0 0;text-align:center}
+.card .bar{position:absolute;left:0;right:0;top:0;height:10px;border-radius:12px 12px 0 0}
+.card .info{position:absolute;left:0;right:0;bottom:22px}
+.card .nm{font-size:44px;font-weight:700}
+.card .tm{font-size:34px;font-weight:700;margin-top:4px}
+.card .gp{font-size:40px;font-weight:700;margin-top:6px}
+.card .ar{font-size:36px;font-weight:700;margin-top:2px}
+.hspace{position:absolute;left:30px;right:30px;top:40px;height:230px;border:3px dashed rgba(255,255,255,.18);border-radius:12px}
+.led{position:absolute;left:0;right:0;top:1710px;height:150px;background:#050505;border-top:4px solid #222;border-bottom:4px solid #222;overflow:hidden}
+.led .tx{position:absolute;top:0;white-space:nowrap;line-height:150px;font-size:96px;font-weight:900;letter-spacing:.08em;color:#ff2a12;
+ -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 60%);-webkit-mask-size:9px 9px;mask-image:radial-gradient(circle,#000 55%,transparent 60%);mask-size:9px 9px;
+ text-shadow:0 0 14px rgba(255,60,20,.9)}
+.led:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.04) 30%,transparent 35%);background-size:9px 9px;pointer-events:none}
+/* rows */
+.row{position:absolute;left:72px;width:936px;height:150px;background:#151b2c;border-radius:10px;opacity:0}
+.row .tc{position:absolute;left:0;top:0;width:14px;height:100%;border-radius:10px 0 0 10px}
+.row .p{position:absolute;left:36px;line-height:150px;font-size:52px;font-weight:900;color:#fff}
+.row .n{position:absolute;left:170px;top:22px;font-size:54px;font-weight:700}
+.row .tm{position:absolute;left:170px;top:88px;font-size:36px;font-weight:700}
+.row .g{position:absolute;right:36px;line-height:150px;font-size:50px;font-weight:700}
+.c{position:absolute;left:72px;width:936px;height:100px;background:#151b2c;border-radius:8px;opacity:0}
+.c .tc{position:absolute;left:0;top:0;width:12px;height:100%;border-radius:8px 0 0 8px}
+.c .p{position:absolute;left:30px;line-height:100px;font-size:38px;font-weight:700;color:#9aa0ac}
+.c .n{position:absolute;left:120px;line-height:100px;font-size:40px;font-weight:700}
+.c .tm{position:absolute;left:445px;line-height:100px;font-size:34px;font-weight:700}
+.c .g{position:absolute;right:30px;line-height:100px;font-size:42px;font-weight:700}
+/* standings */
+.sk{position:absolute;left:0;right:0;top:80px;text-align:center;color:#e10600;font-size:48px;font-weight:700}
+.st{position:absolute;left:0;right:0;top:180px;text-align:center;font-size:56px;font-weight:700}
+.ss{position:absolute;left:0;right:0;top:268px;text-align:center;font-size:42px;color:#c8ccd4;letter-spacing:.06em}
+.d{position:absolute;left:70px;width:940px;opacity:0;border-radius:6px}
+.d .p{position:absolute;left:26px;font-weight:700}
+.d .n{position:absolute;left:110px;font-weight:700}
+.d .tm{position:absolute;right:250px;font-weight:700;font-size:34px}
+.d .pt{position:absolute;right:26px;font-weight:700;text-align:right}
+.d .gn{position:absolute;right:140px;font-weight:700;font-size:36px;color:#b6ffcb}
+.d.con .n{left:0;right:0;text-align:center}
+.up{color:#3ddc6a}.dn{color:#ff4b4b}.eq{color:#7b8296}
+.row .g{line-height:normal!important;top:26px}
+.row .a{position:absolute;right:36px;top:88px;font-size:38px;font-weight:700}
+.c .a{position:absolute;right:212px;line-height:100px;font-size:36px;font-weight:700}
+.card .ar{font-size:40px;font-weight:700;margin-top:6px}
+</style></head><body><div id="fit"><div id="stage"></div></div>
+<script>
+const GP='MEXICO CITY GP', LAPS='71 LAPS', ROUND='AFTER ROUND 19';
+const TC={'Mercedes':'#27F4D2','Ferrari':'#E8002D','McLaren':'#FF8000','Red Bull':'#3671C6','Racing Bulls':'#6692FF','Alpine':'#00A1E8','Haas':'#B6BABD','Audi':'#00789C','Williams':'#1868DB','Aston Martin':'#00594F','Cadillac':'#111111'};
+const TD={'Mercedes':'#12A990','Ferrari':'#A50020','McLaren':'#BC5D00','Red Bull':'#21447A','Racing Bulls':'#3264E0','Alpine':'#0074A7','Haas':'#939B9E','Audi':'#005F7A','Williams':'#0E3C7E','Aston Martin':'#003F38','Cadillac':'#111111'};
+// ▼ RESULT (MultiViewer final, provisional) [pos, name, team, gap]
+const RES=[[1, "VERSTAPPEN", "Red Bull", "71 LAPS"], [2, "HAMILTON", "Ferrari", "+0.799"], [3, "ANTONELLI", "Mercedes", "+4.006"], [4, "LECLERC", "Ferrari", "+10.707"], [5, "NORRIS", "McLaren", "+11.778"], [6, "RUSSELL", "Mercedes", "+12.263"], [7, "PIASTRI", "McLaren", "+19.475"], [8, "COLAPINTO", "Alpine", "+20.204"], [9, "LAWSON", "Racing Bulls", "+20.899"], [10, "GASLY", "Alpine", "+21.483"], [11, "BORTOLETO", "Audi", "+22.041"], [12, "HADJAR", "Red Bull", "+22.503"], [13, "HIRAKAWA", "Haas", "+25.373"], [14, "ALBON", "Williams", "+27.562"], [15, "SAINZ", "Williams", "+28.638"], [16, "HULKENBERG", "Audi", "+29.977"], [17, "PEREZ", "Cadillac", "+30.695"], [18, "LINDBLAD", "Racing Bulls", "DNF"], [19, "BEARMAN", "Haas", "DNF"], [20, "BOTTAS", "Cadillac", "DNF"], [21, "STROLL", "Aston Martin", "DNF"], [22, "ALONSO", "Aston Martin", "DNF"]];
+// ▼ STANDINGS after Rd19 race (sprint + race) [name, team, pts, gain]
+const DRV=[["ANTONELLI", "Mercedes", 380, 15], ["VERSTAPPEN", "Red Bull", 261, 25], ["HAMILTON", "Ferrari", 259, 18], ["RUSSELL", "Mercedes", 250, 8], ["LECLERC", "Ferrari", 245, 12], ["NORRIS", "McLaren", 221, 10], ["PIASTRI", "McLaren", 150, 6], ["HADJAR", "Red Bull", 105, 0], ["LAWSON", "Racing Bulls", 79, 2], ["GASLY", "Alpine", 43, 1], ["LINDBLAD", "Racing Bulls", 38, 0], ["COLAPINTO", "Alpine", 31, 4], ["BEARMAN", "Haas", 23, 0], ["HULKENBERG", "Audi", 13, 0], ["BORTOLETO", "Audi", 10, 0], ["OCON", "Haas", 7, 0], ["ALONSO", "Aston Martin", 7, 0], ["SAINZ", "Williams", 7, 0], ["ALBON", "Williams", 5, 0], ["TSUNODA", "Racing Bulls", 1, 0], ["STROLL", "Aston Martin", 0, 0], ["BOTTAS", "Cadillac", 0, 0], ["PEREZ", "Cadillac", 0, 0], ["HIRAKAWA", "Haas", 0, 0]];
+const CON=[["Mercedes", 630, 23], ["Ferrari", 504, 30], ["Red Bull", 380, 25], ["McLaren", 371, 16], ["Racing Bulls", 104, 2], ["Alpine", 74, 5], ["Haas", 30, 0], ["Audi", 23, 0], ["Williams", 12, 0], ["Aston Martin", 7, 0], ["Cadillac", 0, 0]];
+const GRID={"HAMILTON": 1, "RUSSELL": 2, "LECLERC": 3, "ANTONELLI": 4, "VERSTAPPEN": 5, "NORRIS": 6, "HADJAR": 7, "LINDBLAD": 8, "GASLY": 9, "HULKENBERG": 10, "COLAPINTO": 11, "PIASTRI": 12, "BORTOLETO": 13, "BEARMAN": 14, "SAINZ": 15, "ALBON": 16, "ALONSO": 17, "HIRAKAWA": 18, "STROLL": 19, "PEREZ": 20, "BOTTAS": 21, "LAWSON": 22}; // actual start (MultiViewer +/-)
+function arrow(r){if(/DNF|DSQ|DNS/.test(r[3]))return['',''];const d=GRID[r[1]]-r[0];return d>0?['up','▲'+d]:d<0?['dn','▼'+(-d)]:['eq','−'];}
+const OUT={'Cadillac':'#FFFFFF','Alpine':'#FF6EB4','Racing Bulls':'#FFFFFF'};
+const TXC=t=>t==='Cadillac'?'#FFFFFF':(t==='Aston Martin'?'#2FA38C':TC[t]);
+const OB=t=>OUT[t]?`box-shadow:0 0 0 3px ${OUT[t]};`:'';
+const S=document.getElementById('stage'),PAGES=[];
+function page(cls,dur){const pg=document.createElement('div');pg.className='page '+cls;S.appendChild(pg);const o={el:pg,dur,items:[],extra:null};PAGES.push(o);return o;}
+function head(el,sub,rng){el.innerHTML+=`<div class="hk">2026 FORMULA 1</div><div class="ht">${GP}</div><div class="hs">${sub}</div>`+(rng?`<div class="hr">${rng}</div>`:'')+`<div class="chk"></div>`;}
+const sn=n=>n.charAt(0)+'. '+n.charAt(0)+n.slice(1).toLowerCase();
+// P1 podium (cards + helmets on the steps, LED signage below)
+let P=page('navy',8.5); head(P.el,'RACE RESULT • PODIUM','');
+const BASE=1700; // top of LED = bottom of steps
+const POD=[[RES[1],210,190,'2',560],[RES[0],540,260,'1',600],[RES[2],870,150,'3',540]];
+const showHelmetGuide=false;
+POD.forEach(([r,cx,h,lab,ch],i)=>{
+ const pd=document.createElement('div');pd.className='ped';pd.style.cssText=`left:${cx-160}px;width:320px;height:${h}px;top:${BASE-h}px`;pd.innerHTML=`<span>${lab}</span>`;P.el.appendChild(pd);
+ const c=document.createElement('div');c.className='card';c.style.cssText=`left:${cx-145}px;width:290px;height:${ch}px;top:${BASE-h-ch}px`;
+ const nm=r[1].charAt(0)+r[1].slice(1).toLowerCase();const ar=arrow(r);
+ c.innerHTML=`<div class="bar" style="background:${TC[r[2]]};${OB(r[2])}"></div>`+(showHelmetGuide?'<div class="hspace"></div>':'')+`<div class="info"><div class="nm">${nm}</div><div class="tm" style="color:${TXC(r[2])}">${r[2]}</div><div class="gp" style="color:${i==1?'#ffd23f':'#fff'}">${i==1?LAPS:r[3]}</div><div class="ar ${ar[0]}">${ar[1]}</div></div>`;
+ P.el.appendChild(c);P.items.push({o:3-i,el:[pd,c]});});
+P.items.forEach(x=>x.el.forEach(e=>e.style.opacity=1));P.items=[]; // podium shown from start
+const led=document.createElement('div');led.className='led';const tx=document.createElement('div');tx.className='tx';
+tx.textContent=('● F-LABO.VERCEL.APP ● '+GP+' — RACE RESULT ').repeat(4);led.appendChild(tx);P.el.appendChild(led);P.extra=t=>{tx.style.left=(1080-t*300)+'px';};
+// P2 P4-P10
+P=page('navy',7); head(P.el,'RACE RESULT','P4 – P10');
+RES.slice(3,10).forEach((r,i)=>{const e=document.createElement('div');e.className='row';e.style.top=(420+i*190)+'px';
+ e.innerHTML=`<div class="tc" style="background:${TC[r[2]]};${OB(r[2])}"></div><div class="p">P${r[0]}</div><div class="n">${r[1]}</div><div class="tm" style="color:${TXC(r[2])}">${r[2]}</div><div class="g" ${r[3]==='DNF'?'style="color:#ff4b4b"':''}>${r[3]}</div><div class="a ${arrow(r)[0]}">${arrow(r)[1]}</div>`;P.el.appendChild(e);P.items.push([e]);});
+P.el.innerHTML+=`<div class="foot">F-LABO.VERCEL.APP</div>`; P.items=[...P.el.querySelectorAll('.row')].map(e=>[e]);
+// P3 P11-P22
+P=page('navy',6); head(P.el,'RACE RESULT','P11 – P22');
+RES.slice(10).forEach((r,i)=>{const e=document.createElement('div');e.className='c';e.style.top=(410+i*114)+'px';
+ e.innerHTML=`<div class="tc" style="background:${TC[r[2]]};${OB(r[2])}"></div><div class="p">P${r[0]}</div><div class="n">${r[1]}</div><div class="tm" style="color:${TXC(r[2])}">${r[2]}</div><div class="g" ${/DNF|DSQ|DNS/.test(r[3])?'style="color:#ff4b4b"':''}>${r[3]}</div><div class="a ${arrow(r)[0]}">${arrow(r)[1]}</div>`;P.el.appendChild(e);});
+P.el.innerHTML+=`<div class="foot">F-LABO.VERCEL.APP</div>`; P.items=[...P.el.querySelectorAll('.c')].map(e=>[e]);
+// standings
+function stand(title,sub,rows,top,h,step,fs,isCon){P=page('black',6);
+ P.el.innerHTML=`<div class="sk">2026 FORMULA 1</div><div class="st">${title}</div><div class="ss">${sub}</div><div class="foot" style="top:1840px">F-LABO.VERCEL.APP</div>`;
+ rows.forEach((r,i)=>{const e=document.createElement('div');e.className='d'+(isCon?' con':'');const team=isCon?r[0]:r[1];e.style.background=TD[team];e.style.top=(top+i*step)+'px';e.style.height=h+'px';const lh=`line-height:${h}px;`;
+  const pts=isCon?r[1]:r[2],gain=isCon?r[2]:r[3];
+  e.innerHTML=`<div class="p" style="${lh}font-size:${fs}px">${r.pos}</div><div class="n" style="${lh}font-size:${fs+4}px">${r[0]}</div>`+(isCon?'':`<div class="tm" style="${lh}">${r[1]}</div>`)+(gain?`<div class="gn" style="${lh}">+${gain}</div>`:'')+`<div class="pt" style="${lh}font-size:${fs+4}px">${pts}</div>`;
+  P.el.appendChild(e);P.items.push([e]);});}
+DRV.forEach((r,i)=>r.pos=i+1);CON.forEach((r,i)=>r.pos=i+1);
+stand("DRIVERS' CHAMPIONSHIP",ROUND+' · TOP 10',DRV.slice(0,10),400,124,140,44,false);
+stand("DRIVERS' CHAMPIONSHIP",ROUND+' · P11 - P24',DRV.slice(10),380,92,103,36,false);
+stand("CONSTRUCTORS' CHAMPIONSHIP",ROUND,CON,390,114,128,44,true);
+let acc=0;PAGES.forEach(p=>{p.t0=acc;acc+=p.dur;});const TOTAL=acc;window.TOTAL=TOTAL;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
+function seek(pr){const t=clamp(pr,0,1)*TOTAL;
+ PAGES.forEach((p,pi)=>{const lt=t-p.t0,vis=lt>=0&&lt<p.dur;const fi=pi===0?1:clamp(lt/0.35,0,1),fo=pi===PAGES.length-1?1:clamp((p.dur-lt)/0.3,0,1);
+  p.el.style.opacity=vis?Math.min(fi,fo):0;
+  p.items.forEach((els,i)=>{const k=ease(clamp((lt-0.5-i*0.3)/0.35,0,1));els.forEach(e=>{e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`;});});
+  if(p.extra&&vis)p.extra(lt);});}
+window.seek=seek;
+function fit(){const f=document.getElementById('fit');if(window.__CAPTURE__){f.style.position='static';f.style.transform='none';return;}
+ const s=Math.min(innerWidth/1080,innerHeight/1920);f.style.transform=`translate(${-540*s}px,${-960*s}px) scale(${s})`;}
+addEventListener('resize',fit);fit();
+if(!window.__CAPTURE__){const t0=performance.now();(function L(n){seek((((n-t0)/1000)%TOTAL)/TOTAL);requestAnimationFrame(L)})(t0);}
+</script></body></html>
