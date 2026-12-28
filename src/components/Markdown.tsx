@@ -22,7 +22,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     }
     if (match[1]) {
       nodes.push(
-        <strong key={`${keyPrefix}-b-${i}`} className="font-bold text-white">
+        <strong key={`${keyPrefix}-b-${i}`} className="font-black">
           {match[2]}
         </strong>,
       );
@@ -105,7 +105,7 @@ export default function Markdown({ content }: { content: string }) {
       blocks.push(
         <h2
           key={`h2-${key++}`}
-          className="font-display font-bold uppercase tracking-[0.18em] text-sm text-flabo-red mb-3 pt-4"
+          className="font-black text-[1.25rem] leading-snug border-s-[6px] border-flabo-red ps-3 mt-8 mb-3"
         >
           {renderInline(t.replace(/^##\s+/, ""), `h2-${key}`)}
         </h2>,
@@ -131,7 +131,7 @@ export default function Markdown({ content }: { content: string }) {
     if (/^---+$/.test(t)) {
       flushPara();
       blocks.push(
-        <hr key={`hr-${key++}`} className="border-white/10 my-2" />,
+        <hr key={`hr-${key++}`} className="border-current/20 my-2" />,
       );
       i++;
       continue;
@@ -147,7 +147,7 @@ export default function Markdown({ content }: { content: string }) {
       blocks.push(
         <blockquote
           key={`bq-${key++}`}
-          className="border-l-2 border-flabo-red/60 pl-4 italic text-white/70"
+          className="border-l-2 border-flabo-red/60 pl-4 italic"
         >
           {renderInline(quote.join(" "), `bq-${key}`)}
         </blockquote>,
@@ -214,11 +214,11 @@ export default function Markdown({ content }: { content: string }) {
       blocks.push(
         <div
           key={`tbl-${tKey}`}
-          className="rounded-xl border border-white/5 bg-flabo-carbon overflow-x-auto"
+          className="border border-current/20 overflow-x-auto"
         >
           <table className="w-full text-[0.82rem]">
-            <thead className="text-flabo-grey font-display tracking-[0.12em] text-[0.7rem] uppercase">
-              <tr className="border-b border-white/5">
+            <thead className="text-[0.8rem] font-bold">
+              <tr className="border-b border-current/20">
                 {headers.map((h, hi) => (
                   <th key={hi} className="px-3 py-2 text-left">
                     {renderInline(h, `th-${tKey}-${hi}`)}
@@ -228,9 +228,9 @@ export default function Markdown({ content }: { content: string }) {
             </thead>
             <tbody>
               {rows.map((cells, ri) => (
-                <tr key={ri} className="border-b border-white/5 last:border-b-0">
+                <tr key={ri} className="border-b border-current/20 last:border-b-0">
                   {cells.map((c, ci) => (
-                    <td key={ci} className="px-3 py-2 text-white/80">
+                    <td key={ci} className="px-3 py-2">
                       {renderInline(c, `td-${tKey}-${ri}-${ci}`)}
                     </td>
                   ))}
@@ -249,7 +249,7 @@ export default function Markdown({ content }: { content: string }) {
   flushPara();
 
   return (
-    <div className="space-y-5 text-[0.9rem] md:text-[0.95rem] leading-[1.85] text-white/85">
+    <div className="space-y-5 text-base leading-[1.9] text-current">
       {blocks}
     </div>
   );

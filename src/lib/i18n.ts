@@ -1,0 +1,212 @@
+import { GARAGE_NAME } from "@/lib/siteConfig";
+
+/**
+ * サイト自身の言葉の翻訳。キーは日本語の文。
+ * ここにある4言語は Google 翻訳を使わないので、部品が止まっても表示が崩れない。
+ * それ以外の言語と、記事の本文などデータベースの日本語は LangProvider が Google 翻訳に渡す。
+ */
+export type OwnLang = "ja" | "en" | "pt" | "es";
+export const OWN_LANGS: readonly string[] = ["ja", "en", "pt", "es"];
+export const isOwnLang = (l: string): l is OwnLang => OWN_LANGS.includes(l);
+
+const D: Record<string, readonly [en: string, pt: string, es: string]> = {
+  // ボタン・共通
+  ページが見つかりません: ["Page not found", "Página não encontrada", "Página no encontrada"],
+  ホーム: ["Home", "Início", "Inicio"],
+  ニュース: ["News", "Notícias", "Noticias"],
+  レース: ["Races", "Corridas", "Carreras"],
+  順位: ["Standings", "Classificação", "Clasificación"],
+  カレンダー: ["Calendar", "Calendário", "Calendario"],
+  結果: ["Results", "Resultados", "Resultados"],
+  コース: ["Circuits", "Circuitos", "Circuitos"],
+  メニュー: ["Menu", "Menu", "Menú"],
+  もどる: ["Back", "Voltar", "Volver"],
+  全画面: ["Full screen", "Tela cheia", "Pantalla completa"],
+  閉じる: ["Close", "Fechar", "Cerrar"],
+  [GARAGE_NAME.ja]: [GARAGE_NAME.en, GARAGE_NAME.pt, GARAGE_NAME.es],
+  サーキット図鑑: ["Circuit guide", "Guia de circuitos", "Guía de circuitos"],
+  // 言語と時間
+  言語を選ぶ: ["Choose a language", "Escolha o idioma", "Elige un idioma"],
+  時間を選ぶ: ["Choose your time zone", "Escolha o fuso horário", "Elige tu zona horaria"],
+  "109の言語から探す": ["Search 109 languages", "Buscar em 109 idiomas", "Buscar en 109 idiomas"],
+  国や都市で探す: ["Search a city or region", "Buscar cidade ou região", "Buscar ciudad o región"],
+  この端末に合わせる: ["Same as this device", "Igual a este aparelho", "Igual que este dispositivo"],
+  見つかりません: ["No results", "Nada encontrado", "Sin resultados"],
+  "ホーム画面から開いたときは、4つの言語だけ選べます。ほかの言語はブラウザで開いてください。": [
+    "From the home-screen app you can use four languages. Open the site in your browser for the others.",
+    "No app da tela inicial há quatro idiomas. Para os outros, abra o site no navegador.",
+    "En la app de inicio hay cuatro idiomas. Para los demás, abre el sitio en el navegador.",
+  ],
+  あなたの端末の言語で開きました: [
+    "Opened in your device's language",
+    "Aberto no idioma do seu aparelho",
+    "Abierto en el idioma de tu dispositivo",
+  ],
+  // ホーム
+  トップニュース: ["Top story", "Destaque", "Destacado"],
+  ニュースをもっと見る: ["More news", "Mais notícias", "Más noticias"],
+  次はこれ: ["Up next", "A seguir", "Lo próximo"],
+  今日: ["Today", "Hoje", "Hoy"],
+  "バーレーン 開幕前テスト": ["Bahrain pre-season test", "Teste de pré-temporada, Bahrein", "Test de pretemporada, Baréin"],
+  "開幕 金曜フリー走行1": ["Season opener: Friday FP1", "Abertura: TL1 na sexta", "Inicio: Libres 1 el viernes"],
+  開幕戦の決勝: ["Opening race", "Primeira corrida", "Primera carrera"],
+  "2027年カレンダー": ["2027 calendar", "Calendário 2027", "Calendario 2027"],
+  "全24戦のカレンダーを見る": ["See all 24 races", "Ver as 24 corridas", "Ver las 24 carreras"],
+  新車発表の予定: ["Car launches", "Lançamentos dos carros", "Presentaciones de los coches"],
+  新車発表: ["Car launch", "Lançamento do carro", "Presentación del coche"],
+  開幕前テスト: ["Pre-season test", "Teste de pré-temporada", "Test de pretemporada"],
+  "合同発表会（ミラノ）": ["Joint launch, Milan", "Evento conjunto, Milão", "Evento conjunto, Milán"],
+  ミラノで合同: ["Together in Milan", "Juntas em Milão", "Juntos en Milán"],
+  全11チーム: ["All 11 teams", "As 11 equipes", "Los 11 equipos"],
+  発表済み: ["Launched", "Lançado", "Presentado"],
+  "ほかの8チームは、単独の発表日がまだ決まっていません。発表の日は、現地の日付です。": [
+    "The other 8 teams have not set their own launch dates yet. Launch dates are local.",
+    "As outras 8 equipes ainda não têm data própria. As datas são locais.",
+    "Los otros 8 equipos aún no tienen fecha propia. Las fechas son locales.",
+  ],
+  チームとドライバーを覗く: ["Look inside the teams", "Conheça equipes e pilotos", "Conoce equipos y pilotos"],
+  "コース図で、全コースを見る": ["Track maps of every circuit", "Mapas de todos os circuitos", "Mapas de todos los circuitos"],
+  "2026年の振り返り": ["2026 in review", "Retrospectiva 2026", "Resumen de 2026"],
+  "最終戦、残り2周の逆転劇": ["A lead change with two laps left", "Virada a duas voltas do fim", "Remontada a dos vueltas del final"],
+  動画: ["Video", "Vídeo", "Vídeo"],
+  今週末: ["This weekend", "Neste fim de semana", "Este fin de semana"],
+  "2027年のF1を、自分の国の時間で": [
+    "The 2027 F1 season, in your own time zone",
+    "A temporada 2027 da F1 no seu fuso horário",
+    "La temporada 2027 de F1 en tu hora local",
+  ],
+  開幕戦: ["Season opener", "Abertura da temporada", "Primera cita"],
+  "最新ニュース（日本語）": ["Latest news", "Últimas notícias", "Últimas noticias"],
+  地球のボタンで好きな言語に訳せます: [
+    "Written in Japanese, machine-translated for you",
+    "Escrito em japonês, com tradução automática",
+    "Escrito en japonés, con traducción automática",
+  ],
+  // レース
+  "2027年": ["2027", "2027", "2027"],
+  次のレース: ["Next race", "Próxima corrida", "Próxima carrera"],
+  押すとコースへ: ["Tap for the track", "Toque para ver a pista", "Toca para ver la pista"],
+  決勝: ["Race", "Corrida", "Carrera"],
+  スプリント: ["Sprint", "Sprint", "Sprint"],
+  スプリント予選: ["Sprint Qualifying", "Classificação Sprint", "Clasificación Sprint"],
+  予選: ["Qualifying", "Classificação", "Clasificación"],
+  フリー走行1: ["Practice 1", "Treino livre 1", "Libres 1"],
+  フリー走行2: ["Practice 2", "Treino livre 2", "Libres 2"],
+  フリー走行3: ["Practice 3", "Treino livre 3", "Libres 3"],
+  走行1: ["FP1", "TL1", "FP1"],
+  放送予定: ["TV in Japan", "TV no Japão", "TV en Japón"],
+  秒: ["sec", "s", "s"],
+  分: ["min", "min", "min"],
+  時間: ["hrs", "h", "h"],
+  日: ["days", "dias", "días"],
+  いま走行中: ["On track now", "Na pista agora", "En pista ahora"],
+  ほかのレースの結果: ["More results", "Mais resultados", "Más resultados"],
+  まだ結果がありません: ["No results yet", "Ainda sem resultados", "Aún sin resultados"],
+  レビューを読む: ["Read the review", "Ler a análise", "Leer el análisis"],
+  // 順位
+  ドライバー: ["Drivers", "Pilotos", "Pilotos"],
+  チーム: ["Teams", "Equipes", "Equipos"],
+  年間王者: ["Champion", "Campeão", "Campeón"],
+  点: ["pts", "pts", "pts"],
+  // 図鑑
+  "2027年は開催がないコース": ["Not on the 2027 calendar", "Fora do calendário 2027", "Fuera del calendario 2027"],
+  "2027年のカレンダーにはありません": ["Not on the 2027 calendar", "Fora do calendário 2027", "Fuera del calendario 2027"],
+  "2027年の開催順": ["In 2027 calendar order", "Na ordem de 2027", "En el orden de 2027"],
+  仮の図: ["temporary", "provisório", "provisional"],
+  "仮の図（コースの形だけ）。動くコース図は準備中": [
+    "Temporary map, outline only. Moving map coming soon.",
+    "Mapa provisório, só o traçado. Mapa animado em breve.",
+    "Mapa provisional, solo el trazado. Pronto habrá mapa animado.",
+  ],
+  動くコース図は準備中: ["Moving map coming soon", "Mapa animado em breve", "Pronto habrá mapa animado"],
+  "くわしいコース図（区間・高低差）": [
+    "Detailed map (sectors, elevation)",
+    "Mapa detalhado (setores, altitude)",
+    "Mapa detallado (sectores, altitud)",
+  ],
+  週末の予定: ["Weekend schedule", "Programação", "Horarios"],
+  "1周": ["Lap", "Volta", "Vuelta"],
+  コーナー: ["Corners", "Curvas", "Curvas"],
+  決勝の周回: ["Race laps", "Voltas", "Vueltas"],
+  初めてのF1: ["First F1 race", "Primeira corrida de F1", "Primera carrera de F1"],
+  決勝の距離: ["Race distance", "Distância", "Distancia"],
+  高低差: ["Elevation change", "Desnível", "Desnivel"],
+  最高速度: ["Top speed", "Velocidade máxima", "Velocidad máxima"],
+  平均速度: ["Average speed", "Velocidade média", "Velocidad media"],
+  予選の最速記録: ["Qualifying record", "Recorde da classificação", "Récord de clasificación"],
+  決勝の最速ラップ記録: ["Race lap record", "Recorde de volta", "Récord de vuelta"],
+  最近の優勝者: ["Recent winners", "Vencedores recentes", "Ganadores recientes"],
+  "コーナー数やコースの解説は、これから入れます。": [
+    "Corner count and track notes will be added here.",
+    "Em breve: número de curvas e notas da pista.",
+    "Pronto: número de curvas y notas del circuito.",
+  ],
+  // ピットガレージ
+  "11チーム": ["11 teams", "11 equipes", "11 equipos"],
+  "チームとドライバーは、いま覗けます。": [
+    "Teams and drivers: come in and look.",
+    "Equipes e pilotos já podem ser vistos.",
+    "Equipos y pilotos ya se pueden ver.",
+  ],
+  "マシンは、2027年の新車発表とともにオープン。": [
+    "The cars open with the 2027 launches.",
+    "Os carros abrem com os lançamentos de 2027.",
+    "Los coches se abren con las presentaciones de 2027.",
+  ],
+  "2027年のマシン": ["2027 car", "Carro de 2027", "Coche de 2027"],
+  新車発表とともにオープン: ["Opens with the car launch", "Abre no lançamento", "Se abre en la presentación"],
+  発表日はまだ決まっていません: ["Launch date not set yet", "Data ainda não definida", "Fecha aún sin definir"],
+  チームを動かす人: ["Who runs the team", "Quem comanda", "Quién dirige"],
+  "ドライバーは2027年の顔ぶれ、担当者は2026年12月時点。写真は切り抜いて使っています。": [
+    "2027 driver line-ups; staff as of December 2026. Photos are cropped.",
+    "Pilotos de 2027; equipe técnica em dezembro de 2026. Fotos recortadas.",
+    "Pilotos de 2027; personal a diciembre de 2026. Fotos recortadas.",
+  ],
+  撮影: ["Photo", "Foto", "Foto"],
+  // ニュース
+  ほかのレース: ["Other series", "Outras categorias", "Otras categorías"],
+  過去のニュースを見る: ["News archive", "Arquivo de notícias", "Archivo de noticias"],
+  ニュース一覧: ["All news", "Todas as notícias", "Todas las noticias"],
+  // メニュー・フッター
+  レースレビュー: ["Race reviews", "Análises das corridas", "Análisis de carreras"],
+  "1戦ずつ振り返る": ["Every race, one by one", "Corrida por corrida", "Carrera por carrera"],
+  Fラボ検定: ["F-LABO quiz", "Quiz F-LABO", "Quiz F-LABO"],
+  F1クイズ: ["Test your F1 knowledge", "Teste seus conhecimentos", "Pon a prueba lo que sabes"],
+  動画はこちら: ["Our videos", "Nossos vídeos", "Nuestros vídeos"],
+  運営者情報: ["About", "Sobre", "Acerca de"],
+  お問い合わせ: ["Contact", "Contato", "Contacto"],
+  プライバシーポリシー: ["Privacy policy", "Privacidade", "Privacidad"],
+  "写真・図の出典": ["Photo and map credits", "Créditos de fotos e mapas", "Créditos de fotos y mapas"],
+  "当サイトは、F1・FIA・各チームの公式サイトではありません。": [
+    "Unofficial site. Not associated with Formula 1, the FIA or any team.",
+    "Site não oficial, sem ligação com a Fórmula 1, a FIA ou as equipes.",
+    "Sitio no oficial, sin relación con la Fórmula 1, la FIA ni los equipos.",
+  ],
+  // 2026年の振り返り
+  "2026年 最終戦アブダビGP": ["2026 finale: Abu Dhabi GP", "Final de 2026: GP de Abu Dhabi", "Final de 2026: GP de Abu Dabi"],
+  "4番手スタートから、57周目に逆転優勝": [
+    "From fourth on the grid to the lead on lap 57",
+    "De quarto no grid à liderança na volta 57",
+    "Del cuarto puesto al liderato en la vuelta 57",
+  ],
+  スタート: ["Start", "Largada", "Salida"],
+  ゴール: ["Finish", "Chegada", "Meta"],
+  決勝結果: ["Result", "Resultado", "Resultado"],
+  "2026年の順位を見る": ["2026 standings", "Classificação de 2026", "Clasificación de 2026"],
+  "2026年の全レース結果を見る": ["All 2026 results", "Resultados de 2026", "Resultados de 2026"],
+};
+
+/** 「第3戦」。数字が入る言葉 */
+export function roundLabel(lang: string, n: number): string {
+  return lang === "ja" ? `第${n}戦` : lang === "pt" ? `Etapa ${n}` : lang === "es" ? `Ronda ${n}` : `Round ${n}`;
+}
+
+const IDX: Record<Exclude<OwnLang, "ja">, 0 | 1 | 2> = { en: 0, pt: 1, es: 2 };
+
+/** 日本語の文を lang の言葉にする。辞書に無いときは英語、それも無ければ日本語 */
+export function translate(lang: string, ja: string): string {
+  if (!isOwnLang(lang) || lang === "ja") return ja;
+  return D[ja]?.[IDX[lang]] ?? ja;
+}
+
+export const hasTranslation = (ja: string) => ja in D;

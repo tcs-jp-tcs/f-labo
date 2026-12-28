@@ -1,30 +1,48 @@
 import type { MetadataRoute } from "next";
+import { getCircuitGuides } from "@/lib/circuitGuide";
+import { getArticleIds } from "@/lib/news";
+import { getActiveReviews } from "@/lib/reviews";
+import { SITE_URL } from "@/lib/siteConfig";
+import { TEAMS } from "@/lib/teams";
 
-const BASE_URL = "https://f-labo.vercel.app";
+export const revalidate = 3600;
 
-// 主要ページのサイトマップ。更新頻度の高いページほど changeFrequency を短く、
-// priority を高く設定して、クローラーの巡回優先度を伝える。
-const ROUTES: Array<{
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  priority: number;
-}> = [
-  { path: "/", changeFrequency: "daily", priority: 1.0 },
-  { path: "/news", changeFrequency: "daily", priority: 0.9 },
-  { path: "/schedule", changeFrequency: "daily", priority: 0.8 },
-  { path: "/results", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/standings", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/review", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/quiz", changeFrequency: "weekly", priority: 0.6 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
-];
+type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  return ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified,
-    changeFrequency,
-    priority,
-  }));
+const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+
+/** 日本語と英語の対になるページ。検索エンジンに「同じ中身の別の言語」と伝える */
+function pair(ja: string, en: string, changeFrequency: Freq, priority: number): MetadataRoute.Sitemap {
+  const languages = { ja: url(ja), en: url(en), "x-default": url(en) };
+  return [ja, en].map((p) => ({ url: url(p), changeFrequency, priority, alternates: { languages } }));
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, reviews, circuits] = await Promise.all([getArticleIds(), getActiveReviews(), getCircuitGuides()]);
+  const page = (path: string, changeFrequency: Freq, priority: number) => ({ url: url(path), changeFrequency, priority });
+  return [
+    ...pair("/", "/en", "daily", 1),
+    ...pair("/schedule", "/en/calendar", "weekly", 0.9),
+    ...pair("/circuits", "/en/circuits", "monthly", 0.8),
+    ...circuits.flatMap((c) => pair(`/circuits/${c.slug}`, `/en/circuits/${c.slug}`, "monthly", 0.7)),
+    page("/news", "daily", 0.9),
+    page("/results", "weekly", 0.8),
+    page("/standings", "weekly", 0.8),
+    page("/garage", "weekly", 0.8),
+    ...TEAMS.map((t) => page(`/garage/${t.id}`, "monthly", 0.7)),
+    page("/season/2026", "yearly", 0.6),
+    page("/review", "weekly", 0.7),
+    ...reviews.map((r) => page(`/review/${r.slug}`, "yearly", 0.6)),
+    page("/quiz", "weekly", 0.6),
+    page("/news/archive", "daily", 0.4),
+    page("/about", "yearly", 0.3),
+    page("/privacy", "yearly", 0.2),
+    page("/credits", "yearly", 0.2),
+    ...articles.map((a) => ({
+      url: url(`/news/${a.id}`),
+      lastModified: a.publishedAt ? new Date(a.publishedAt) : undefined,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+  ];
 }

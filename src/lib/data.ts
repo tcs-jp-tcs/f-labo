@@ -106,6 +106,8 @@ export type NewsItem = {
   title: string;
   summary: string;
   date: string;
+  /** 公開日時（ミリ秒）。見る人の時間帯で出すために使う */
+  publishedAt?: number;
   url: string;
   imageUrl?: string;
   /** 翻訳/解説の全文（Markdown）。入っている記事だけ「Fラボ解説」導線を出す */

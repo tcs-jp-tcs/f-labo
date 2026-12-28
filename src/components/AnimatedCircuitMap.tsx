@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/LangProvider";
 
 /**
  * tier① 動くコースマップ（iframe）＋全画面表示。
@@ -29,6 +30,7 @@ export default function AnimatedCircuitMap({
   title: string;
 }) {
   const [full, setFull] = useState(false);
+  const t = useT();
   const heightClass = HEIGHT_CLASS[embedKey] ?? DEFAULT_HEIGHT;
 
   // 全画面中は背景スクロールを止め、Escape で閉じられるようにする。
@@ -51,7 +53,7 @@ export default function AnimatedCircuitMap({
       className={
         full
           ? "fixed inset-0 z-[100] bg-[#0a1430]"
-          : "relative mt-5 border border-white/10 rounded-xl overflow-hidden bg-[#0a1430]"
+          : "relative overflow-hidden bg-[#0a1430]"
       }
     >
       <iframe
@@ -67,10 +69,11 @@ export default function AnimatedCircuitMap({
       <button
         type="button"
         onClick={() => setFull((v) => !v)}
-        aria-label={full ? "全画面を閉じる" : "全画面表示"}
-        className="absolute top-2 right-2 z-[101] flex items-center gap-1 rounded-lg border border-white/20 bg-[#16223f]/90 px-3 py-2 text-xs font-bold tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:bg-[#1e2d52]"
+        aria-label={t(full ? "閉じる" : "全画面")}
+        translate="no"
+        className="notranslate absolute top-2 right-2 z-[101] flex items-center gap-1 rounded-lg border border-white/20 bg-[#16223f]/90 px-3 py-2 text-xs font-bold tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:bg-[#1e2d52]"
       >
-        {full ? "✕ 閉じる" : "⛶ 全画面"}
+        {full ? "✕" : "⛶"} {t(full ? "閉じる" : "全画面")}
       </button>
     </div>
   );

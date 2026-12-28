@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --color-red: #E10600;
-  --color-dark: #0A0A0A;
-  --color-darker: #050505;
-  --color-carbon: #1A1A1A;
-  --color-carbon-light: #2A2A2A;
-  --color-white-soft: #F0F0F0;
-  --color-grey: #aaaaaa;
+  --color-red: #d90600;
+  --color-dark: #0c0c0e;
+  --color-darker: #0c0c0e;
+  --color-carbon: #26262a;
+  --color-carbon-light: #3a3a40;
+  --color-white-soft: #ffffff;
+  --color-grey: #c9c9ce;
   --color-accent-yellow: #FFD700;
   --color-accent-green: #00FF88;
   --color-accent-blue: #00AAFF;
@@ -24,8 +24,25 @@
   --color-flabo-yellow: var(--color-accent-yellow);
   --color-flabo-green: var(--color-accent-green);
   --color-flabo-blue: var(--color-accent-blue);
-  --font-display: var(--font-orbitron);
-  --font-sans: var(--font-noto-sans-jp);
+  /* 新しい画面の色。黒・赤・白の3枚と、その間の灰色だけで組む */
+  --color-ink: #0c0c0e;
+  --color-panel: #26262a;
+  --color-line: #d5d5d9;
+  --color-mute: #5c5c62;
+  --color-fog: #c9c9ce;
+  --color-red-deep: #8c0400;
+  --font-sans: var(--font-zen);
+  --font-display: var(--font-zen);
+}
+
+/* 角はすべて四角 */
+@theme {
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
 }
 
 * {
@@ -34,22 +51,48 @@
 
 html,
 body {
-  background-color: #0A0A0A;
+  background-color: #0c0c0e;
   color: var(--color-white-soft);
-  font-family: var(--font-noto-sans-jp), var(--font-noto-devanagari), var(--font-noto-arabic), var(--font-noto-bengali), var(--font-noto-thai), "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-  font-weight: 400;
+  font-family: var(--font-zen, var(--font-noto-sans-jp)), var(--font-noto-devanagari), var(--font-noto-arabic), var(--font-noto-bengali), var(--font-noto-thai), "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-weight: 500;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100dvh;
   position: relative;
 }
 
-/* Carbon fiber weave — interleaved diagonal threads with subtle highlights.
-   Two scales (4px tight weave + 8px chevron blocks) give depth without
-   compromising body-text readability. */
-body::before {
+/* 数字用の書体 */
+.num {
+  font-family: var(--font-saira), var(--font-zen), sans-serif;
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -4px;
+}
+.on-light :where(a, button):focus-visible {
+  outline-color: #0c0c0e;
+}
+
+/* 端末の言語に切り替え終わるまで、日本語が一瞬見えるのを防ぐ（langBoot） */
+html[data-fwait] body {
+  visibility: hidden;
+}
+
+/* 暗い地の上の赤い文字は、読めるように少し明るくする */
+.on-dark .text-flabo-red {
+  color: #ff5a4d;
+}
+
+/* ガレージのシャッター */
+.shutter {
+  background-image: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 11px, rgba(0, 0, 0, 0.28) 11px 13px);
+}
+
+/* 管理画面の背景の模様 */
+body:has(#admin-root)::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -96,7 +139,7 @@ body::before {
       rgba(0, 170, 255, 0.06) 0,
       transparent 50%
     );
-  background-color: #0A0A0A;
+  background-color: #0a0a0a;
   background-size: 4px 4px, 4px 4px, 8px 8px, 8px 8px, 100% 100%, 100% 100%;
   pointer-events: none;
   z-index: 0;

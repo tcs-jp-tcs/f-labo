@@ -18,7 +18,7 @@ export const VISIBLE_SERIES: readonly Series[] = ["F1"];
 
 /**
  * ニュース（一覧・記事ページ）で表示しないカテゴリ。DBの記事は消さず表示のみ止める。
- * 戻すときは空配列にし、NewsList / NewsArchive の TABS に "INDY" を戻す。
+ * 戻すときは空配列にし、NewsArchive の TABS に "INDY" を戻す。
  */
 export const HIDDEN_NEWS_CATEGORIES: readonly string[] = ["INDY"];
 

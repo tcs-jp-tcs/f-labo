@@ -69,11 +69,14 @@ const REGION_LABELS: Record<string, string> = {
   "America/Denver": "アメリカ山岳部",
   "America/Los_Angeles": "アメリカ西部",
   "America/Sao_Paulo": "ブラジル",
+  "America/Argentina/Buenos_Aires": "アルゼンチン",
+  "America/Buenos_Aires": "アルゼンチン",
   "Australia/Sydney": "オーストラリア東部",
 };
 
 /** IANA TZ → 表示用地域名（未マップは都市名フォールバック）。 */
 export function tzRegion(tz: string): string {
+  if (tz.startsWith("America/Argentina/")) return REGION_LABELS["America/Buenos_Aires"];
   if (REGION_LABELS[tz]) return REGION_LABELS[tz];
   const city = tz.split("/").pop() ?? tz;
   return city.replace(/_/g, " ");
@@ -145,6 +148,7 @@ export const TZ_OPTIONS: { iana: string; label: string }[] = [
   { iana: "America/Los_Angeles", label: "アメリカ西部" },
   { iana: "America/Toronto", label: "カナダ東部" },
   { iana: "America/Sao_Paulo", label: "ブラジル" },
+  { iana: "America/Argentina/Buenos_Aires", label: "アルゼンチン" },
   { iana: "Australia/Sydney", label: "オーストラリア東部" },
 ];
 
@@ -158,4 +162,38 @@ export function allTimeZones(): string[] {
     /* 非対応環境は無視 */
   }
   return TZ_OPTIONS.map((o) => o.iana);
+}
+
+/** 国名で呼べる地域（Intl で各言語の国名にする）と、国の中で時間が分かれる地域の呼び名 */
+const REGION_COUNTRY: Record<string, string> = {
+  日本: "JP", インド: "IN", 中国: "CN", 韓国: "KR", 台湾: "TW", 香港: "HK", シンガポール: "SG",
+  タイ: "TH", インドネシア: "ID", フィリピン: "PH", マレーシア: "MY", UAE: "AE", イギリス: "GB",
+  フランス: "FR", ドイツ: "DE", スペイン: "ES", イタリア: "IT", オランダ: "NL", モナコ: "MC",
+  ブラジル: "BR", アルゼンチン: "AR",
+};
+const REGION_PART: Record<string, readonly [string, string, string]> = {
+  アメリカ東部: ["US Eastern", "EUA (Leste)", "EE. UU. (Este)"],
+  アメリカ中部: ["US Central", "EUA (Central)", "EE. UU. (Centro)"],
+  アメリカ山岳部: ["US Mountain", "EUA (Montanha)", "EE. UU. (Montaña)"],
+  アメリカ西部: ["US Pacific", "EUA (Pacífico)", "EE. UU. (Pacífico)"],
+  カナダ東部: ["Canada Eastern", "Canadá (Leste)", "Canadá (Este)"],
+  オーストラリア東部: ["Australia Eastern", "Austrália (Leste)", "Australia (Este)"],
+};
+const SHORT_EN: Record<string, string> = { AE: "UAE", GB: "UK", HK: "Hong Kong" };
+
+/** IANA TZ → 表示言語での地域名。一覧に無い地域は都市名 */
+export function tzRegionIn(tz: string, lang: string): string {
+  const ja = tzRegion(tz);
+  if (lang === "ja") return ja;
+  const cc = REGION_COUNTRY[ja];
+  if (cc) {
+    if (lang === "en" && SHORT_EN[cc]) return SHORT_EN[cc];
+    try {
+      return new Intl.DisplayNames([lang, "en"], { type: "region" }).of(cc) ?? ja;
+    } catch {
+      return ja;
+    }
+  }
+  const part = REGION_PART[ja];
+  return part ? part[lang === "pt" ? 1 : lang === "es" ? 2 : 0] : ja;
 }

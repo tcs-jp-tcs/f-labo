@@ -1,93 +1,65 @@
-import Link from "next/link";
+"use client";
+
+import { useLang } from "@/components/LangProvider";
 import { sns } from "@/lib/data";
+import { SITE_NAME_EN, SITE_NAME_JA } from "@/lib/siteConfig";
+import { InstagramLogo, XLogo, YouTubeLogo } from "./SnsIcons";
+import { Keep, SiteLink, T } from "./site/Text";
+
+const LINKS: [href: string, label: string][] = [
+  ["/review", "レースレビュー"],
+  ["/quiz", "Fラボ検定"],
+  ["/about", "運営者情報"],
+  ["/contact", "お問い合わせ"],
+  ["/privacy", "プライバシーポリシー"],
+  ["/credits", "写真・図の出典"],
+];
+
 // 表示順は X → Instagram → YouTube。TikTok は掲載しない。
-import { XLogo, InstagramLogo, YouTubeLogo } from "./SnsIcons";
+const SNS = [
+  { ...sns.x, name: "X", Logo: XLogo },
+  { ...sns.instagram, name: "Instagram", Logo: InstagramLogo },
+  { ...sns.youtube, name: "YouTube", Logo: YouTubeLogo },
+];
 
 export default function Footer() {
+  const { site, lang } = useLang();
+  // 日本語だけのページ（レビューと検定）は、英語の入口には出さない
+  const links = site === "en" ? LINKS.slice(2) : LINKS;
   return (
-    <footer className="max-w-[1280px] mx-auto px-6 py-8 border-t border-white/5 relative z-10">
-      <div className="flex flex-wrap items-start justify-between gap-6">
-        <div className="flex flex-col gap-2">
-          <svg viewBox="0 0 120 50" width="72" height="30">
-            <g transform="skewX(-9)">
-              <rect x="16" y="4" width="9" height="34" fill="#E10600" opacity="0.5" />
-              <rect x="16" y="4" width="26" height="7" fill="#E10600" opacity="0.5" />
-              <rect x="16" y="16" width="20" height="6" fill="#E10600" opacity="0.5" />
-            </g>
-            <g transform="skewX(-9)">
-              <rect x="48" y="4" width="9" height="34" fill="#FFF" opacity="0.3" />
-              <rect x="48" y="32" width="20" height="5" fill="#FFF" opacity="0.3" />
-            </g>
-            <text
-              x="62"
-              y="31"
-              fontFamily="Arial, sans-serif"
-              fontSize="14"
-              fontWeight="500"
-              fontStyle="italic"
-              fill="#666"
-              transform="skewX(-4)"
-            >
-              abo
-            </text>
-          </svg>
-          <div className="text-[0.75rem] text-white/65 leading-relaxed max-w-xs">
-            F1・F2・F3・スーパーフォーミュラの<br />
-            ニュース＆スケジュールメディア
-          </div>
+    <footer className="mt-3 border-t border-[#3a3a3f] bg-ink pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-0 lg:pb-0">
+      <div className="mx-auto max-w-[1240px] px-4 py-5 lg:px-6">
+        <div className="lg:flex lg:justify-between lg:gap-6">
+          <ul className="grid grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-6">
+            {links.map(([href, label]) => (
+              <li key={href}>
+                <SiteLink href={href} className="flex min-h-11 items-center text-sm font-bold hover:underline">
+                  <T>{label}</T>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex flex-wrap gap-x-5">
+            {SNS.map(({ url, handle, name, Logo }) => (
+              <li key={name}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name} className="flex min-h-11 items-center gap-2 text-sm font-bold hover:underline">
+                  <Logo className="h-4 w-4" />
+                  <Keep>{handle}</Keep>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="flex flex-col gap-2">
-          <span className="font-display tracking-[0.18em] text-[0.7rem] text-flabo-grey uppercase">サイト</span>
-          <Link href="/about" className="text-flabo-grey hover:text-white text-xs transition-colors">運営者情報</Link>
-          <Link href="/contact" className="text-flabo-grey hover:text-white text-xs transition-colors">お問い合わせ</Link>
-          <Link href="/privacy" className="text-flabo-grey hover:text-white text-xs transition-colors">プライバシーポリシー</Link>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <span className="font-display tracking-[0.18em] text-[0.7rem] text-flabo-grey uppercase">フォロー</span>
-          <a
-            href={sns.x.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-flabo-grey hover:text-white text-xs transition-colors"
-          >
-            <XLogo className="h-3.5 w-3.5" />
-            <span>X {sns.x.handle}</span>
-          </a>
-          <a
-            href={sns.instagram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-flabo-grey hover:text-white text-xs transition-colors"
-          >
-            <InstagramLogo className="h-3.5 w-3.5" />
-            <span>Instagram {sns.instagram.handle}</span>
-          </a>
-          <a
-            href={sns.youtube.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-flabo-grey hover:text-white text-xs transition-colors"
-          >
-            <YouTubeLogo className="h-3.5 w-3.5" />
-            <span>YouTube {sns.youtube.handle}</span>
-          </a>
-        </div>
-      </div>
-      <div className="mt-6 pt-4 border-t border-white/5 text-[0.75rem] text-white/60 text-center">
-        © 2026 フォーミュラ研究所（Fラボ）— 当サイトは公式団体ではありません。掲載情報は各公式ソースに基づきます。
-        <div className="mt-1.5 text-[1.05rem] text-white/80">
-          Produced by{" "}
-          <a
-            href="https://tcs-jp.vercel.app"
-            target="_blank"
-            rel="noopener"
-            className="text-white underline underline-offset-2 decoration-white/30 hover:text-flabo-red hover:decoration-flabo-red focus-visible:outline-2 focus-visible:outline-flabo-red focus-visible:outline-offset-2 transition-colors"
-          >
-            TCS
-          </a>
-        </div>
+        <p className="mt-3 text-[13px] leading-relaxed text-fog">
+          <T>当サイトは、F1・FIA・各チームの公式サイトではありません。</T>
+          <br />
+          <Keep>
+            © 2026–2027 {lang === "ja" ? `${SITE_NAME_JA}（Fラボ）` : SITE_NAME_EN} / Produced by{" "}
+            <a href="https://tcs-jp.vercel.app" target="_blank" rel="noopener" className="font-bold text-white underline underline-offset-4">
+              TCS
+            </a>
+          </Keep>
+        </p>
       </div>
     </footer>
   );

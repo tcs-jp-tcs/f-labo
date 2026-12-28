@@ -52,6 +52,7 @@ function toNewsItem(row: NewsRow): NewsItem {
     title: row.title,
     summary: row.summary ?? "",
     date: formatJpDate(row.published_at),
+    publishedAt: row.published_at ? Date.parse(row.published_at) : undefined,
     url: row.source_url ?? "",
     imageUrl: row.thumbnail_url ?? undefined,
     translationBody: row.translation_body ?? undefined,
@@ -123,3 +124,25 @@ export const getNewsById = cache(async (id: number): Promise<NewsItem | null> =>
   // 非表示カテゴリの記事は直接URLでも見せない（ページ側で 404）
   return isNewsCategoryVisible(item.category) ? item : null;
 });
+
+/** 全文ページのある記事の id（サイトマップ用。1回で取れるのは1000件までなので分けて取る） */
+export async function getArticleIds(): Promise<{ id: number; publishedAt: string | null }[]> {
+  const PAGE = 1000;
+  const out: { id: number; publishedAt: string | null }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from("news")
+      .select("id, category, published_at")
+      .not("translation_body", "is", null)
+      .order("id", { ascending: false })
+      .range(from, from + PAGE - 1);
+    if (error) {
+      console.error("[news] getArticleIds failed:", error.message);
+      return out;
+    }
+    for (const r of data ?? []) {
+      if (isNewsCategoryVisible(r.category)) out.push({ id: r.id, publishedAt: r.published_at });
+    }
+    if ((data?.length ?? 0) < PAGE) return out;
+  }
+}
