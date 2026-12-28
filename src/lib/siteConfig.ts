@@ -24,6 +24,12 @@ export const SHOW_DRIVER_PHOTOS = true;
 /** 初めて来た人の画面を、その人の端末の言語で開く（false で必ず日本語から始まる） */
 export const AUTO_LANGUAGE = true;
 
+/**
+ * Amazon のバナー（DB: affiliate_banners）を出すか。
+ * true に戻すときは、プライバシーポリシーに Amazonアソシエイトの参加者であることの一文も戻す（規約で必要）。
+ */
+export const SHOW_AFFILIATE_BANNERS: boolean = false;
+
 export type NavIcon = "home" | "news" | "race" | "rank" | "garage" | "circuit";
 export type NavItem = {
   href: string;

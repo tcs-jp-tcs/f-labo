@@ -5,7 +5,7 @@ import SectionHeader from "@/components/SectionHeader";
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
   description:
-    "フォーミュラ研究所（Fラボ）のプライバシーポリシー。アクセス解析・アフィリエイト・Cookie の取り扱いについて記載しています。",
+    "フォーミュラ研究所（Fラボ）のプライバシーポリシー。アクセス解析・広告・Cookie の取り扱いについて記載しています。",
 };
 
 export default function PrivacyPage() {
@@ -51,18 +51,15 @@ export default function PrivacyPage() {
           </ul>
         </section>
         <section>
-          <h3 className="font-display tracking-[0.18em] text-flabo-red text-xs uppercase mb-2">3. アフィリエイトプログラムについて</h3>
+          <h3 className="font-display tracking-[0.18em] text-flabo-red text-xs uppercase mb-2">3. 広告について</h3>
           <p>
-            当サイトは、Amazon.co.jp を宣伝しリンクすることで紹介料を得る手段を提供するAmazonアソシエイト・プログラムの参加者です。広告であることが分かるよう、該当箇所には「PR」の表示をしています。リンク先での購入・行動に関して、当サイトは責任を負いません。
-          </p>
-          <p className="mt-3">
-            なお、当サイトでは第三者配信の広告サービス（Google AdSense 等）は利用していません。
+            当サイトでは第三者配信の広告サービス（Google AdSense 等）は利用していません。
           </p>
         </section>
         <section>
           <h3 className="font-display tracking-[0.18em] text-flabo-red text-xs uppercase mb-2">4. 翻訳機能について</h3>
           <p>
-            当サイトは Google 翻訳のウィジェットを利用した多言語表示に対応しています。日本語以外の言語を選択された場合、選択された言語を記録するための Cookie（googtrans）を発行します。日本語に戻すと、この Cookie は削除されます。翻訳処理は Google 側で行われます。
+            当サイトは Google 翻訳のウィジェットを利用した多言語表示に対応しています。初めて開いたときは、お使いの端末の言語に合わせて表示します。日本語以外で表示する場合、その言語を記録するための Cookie（googtrans）を発行します。日本語に戻すと、この Cookie は削除されます。翻訳処理は Google 側で行われます。
           </p>
         </section>
         <section>
@@ -105,7 +102,7 @@ export default function PrivacyPage() {
             本ポリシーの内容は、必要に応じて予告なく変更されることがあります。変更後の内容は当ページに掲載された時点で効力を持ちます。
           </p>
         </section>
-        <p className="text-xs text-flabo-grey">最終更新日：2026年8月11日</p>
+        <p className="text-xs text-flabo-grey">最終更新日：2026年12月28日</p>
       </article>
     </Section>
   );

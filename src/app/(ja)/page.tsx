@@ -13,7 +13,7 @@ import { getCircuitGuides } from "@/lib/circuitGuide";
 import { getActiveEmbeds } from "@/lib/embeds";
 import { getActiveNews } from "@/lib/news";
 import { LAUNCHES, ROUNDS, nextRound, raceWeekRound } from "@/lib/season2027";
-import { GARAGE_NAME } from "@/lib/siteConfig";
+import { GARAGE_NAME, SHOW_AFFILIATE_BANNERS } from "@/lib/siteConfig";
 
 // ニュースと日数を、いつも最新の状態で出す（静的化させない）
 export const revalidate = 0;
@@ -27,8 +27,8 @@ export default async function HomePage() {
   const [news, embeds, topBanners, midBanners] = await Promise.all([
     getActiveNews("F1"),
     getActiveEmbeds(),
-    getAffiliateBanners("top"),
-    getAffiliateBanners("mid"),
+    SHOW_AFFILIATE_BANNERS ? getAffiliateBanners("top") : [],
+    SHOW_AFFILIATE_BANNERS ? getAffiliateBanners("mid") : [],
   ]);
   const [lead, ...rest] = news;
   const week = raceWeekRound(now);
@@ -117,7 +117,7 @@ export default async function HomePage() {
         <Entry href="/season/2026" title="2026年の振り返り" sub="最終戦、残り2周の逆転劇" />
       </div>
 
-      {/* 動画（DB: embeds）と広告（DB: affiliate_banners）。差し替えは DB だけでできる */}
+      {/* 動画（DB: embeds）と広告（DB: affiliate_banners）。差し替えは DB だけでできる。広告を出すかは siteConfig */}
       {embeds.length > 0 && (
         <div className={WRAP}>
           <h2 className="px-4 pt-3 pb-2 text-xl font-black">
