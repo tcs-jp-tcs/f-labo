@@ -100,7 +100,7 @@ export function Note({ children }: { children: string }) {
 export function ZoneName() {
   const { zone } = useTz();
   const { lang } = useLang();
-  return <Keep>{zone === "UTC" ? "UTC" : zoneLabel(tzRegionIn(zone, lang), lang)}</Keep>;
+  return <Keep className="tzv">{zone === "UTC" ? "UTC" : zoneLabel(tzRegionIn(zone, lang), lang)}</Keep>;
 }
 
 export function RoundNo({ n }: { n: number }) {

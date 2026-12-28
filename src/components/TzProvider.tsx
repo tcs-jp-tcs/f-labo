@@ -1,15 +1,14 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { TZ_KEY as STORAGE_KEY } from "@/lib/tzBoot";
 
 /**
  * 訪問者の表示タイムゾーンと「いま」の単一ソース。
  * 既定は端末の自動判定（Intl）。上のボタンで手動上書きでき、localStorage に永続化する。
  * 最初の描画では端末の地域が分からないので、日本語サイトは日本時間、英語の入口は UTC で出し、
- * 表示された直後に見る人の時間へ変わる。
+ * 読み込みが終わりしだい見る人の時間へ変わる。それまで時刻は隠しておく（lib/tzBoot.ts）。
  */
-
-const STORAGE_KEY = "flabo_tz";
 
 type TzMode = "auto" | "manual";
 
@@ -85,6 +84,11 @@ export default function TzProvider({
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
+
+  // 見る人の時間に直った画面ができたので、隠していた時刻を見せる
+  useEffect(() => {
+    if (auto) delete document.documentElement.dataset.tzwait;
+  }, [auto]);
 
   const setTz = useCallback((iana: string | null) => {
     try {

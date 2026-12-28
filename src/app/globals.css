@@ -81,6 +81,11 @@ html[data-fwait] body {
   visibility: hidden;
 }
 
+/* 見る人の時間に直し終わるまで、既定の時間が一瞬見えるのを防ぐ（tzBoot） */
+html[data-tzwait] .tzv {
+  visibility: hidden;
+}
+
 /* 暗い地の上の赤い文字は、読めるように少し明るくする */
 .on-dark .text-flabo-red {
   color: #ff5a4d;

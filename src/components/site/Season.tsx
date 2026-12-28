@@ -22,7 +22,7 @@ export function CalendarRows({ rounds }: { rounds: Round[] }) {
                 <Place ja={r.ja} en={r.en} />
                 {r.sprint && (
                   <span className={`px-1.5 py-0.5 text-xs font-bold ${home ? "bg-white text-ink" : "bg-ink text-white"}`}>
-                    <T>スプリント</T>
+                    <Name ja="スプリント" en="Sprint" />
                   </span>
                 )}
               </span>

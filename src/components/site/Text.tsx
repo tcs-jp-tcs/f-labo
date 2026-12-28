@@ -60,7 +60,7 @@ export function TeamName({ en, id }: { en?: string; id?: string }) {
 export function When({ ts, style = "full" }: { ts: number; style?: ClockStyle }) {
   const { zone } = useTz();
   const { lang } = useLang();
-  return <Keep>{formatAt(ts, zone, lang, style)}</Keep>;
+  return <Keep className="tzv">{formatAt(ts, zone, lang, style)}</Keep>;
 }
 
 /** 日付だけ決まっている予定（現地の日付のまま出す） */
@@ -74,11 +74,11 @@ export function DaysLeft({ ts, day, size, className = "" }: { ts?: number; day?:
   const { zone, now } = useTz();
   const { lang } = useLang();
   const n = Math.max(0, ts !== undefined ? daysUntil(ts, now, zone) : daysUntilDate(day ?? 0, now, zone));
-  if (n === 0) return <span className={`font-black ${className}`}><T>今日</T></span>;
+  if (n === 0) return <span className={`tzv font-black ${className}`}><T>今日</T></span>;
   const [before, after] =
     lang === "ja" ? ["あと", "日"] : lang === "pt" ? ["em", "dias"] : lang === "es" ? ["en", "días"] : ["in", n === 1 ? "day" : "days"];
   return (
-    <Keep className={`inline-flex items-baseline gap-1 whitespace-nowrap ${className}`}>
+    <Keep className={`tzv inline-flex items-baseline gap-1 whitespace-nowrap ${className}`}>
       {before}
       <span className={`num leading-[.95] font-extrabold ${size}`}>{n}</span>
       {after}

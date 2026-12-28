@@ -138,7 +138,7 @@ export default function Controls() {
           className={`${BTN} min-w-0 flex-1 px-2 lg:max-w-[230px] lg:flex-none lg:px-3 ${on(false)}`}
         >
           <Clock />
-          <span className="truncate">{zone === "UTC" ? region : zoneLabel(region, lang)}</span>
+          <span className="tzv truncate">{zone === "UTC" ? region : zoneLabel(region, lang)}</span>
           <Down />
         </button>
       </div>
