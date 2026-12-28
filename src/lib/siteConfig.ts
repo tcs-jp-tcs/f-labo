@@ -30,6 +30,21 @@ export const AUTO_LANGUAGE = true;
  */
 export const SHOW_AFFILIATE_BANNERS: boolean = false;
 
+/**
+ * Fラボ検定（/quiz）を出すか。2026-12-28 に外した。ページと問題のデータは残してある。
+ * false の間は入口（メニュー・下の帯・サイトマップ）を出さず、/quiz を直接開いた人はホームへ移す（next.config.ts）。
+ */
+export const SHOW_QUIZ: boolean = false;
+
+/**
+ * シャッターを開けて手作り3Dを置くガレージ（チームID → マシン）。2026-12-28 にフェラーリだけ「仮に」開けた。
+ * 本番に出すかは未定。行を消す（または先頭に // を付ける）と、そのチームはシャッターに戻る。
+ */
+export type GarageCarInfo = { name: string; dir: string };
+export const GARAGE_CARS: Record<string, GarageCarInfo | undefined> = {
+  ferrari: { name: "SF-26", dir: "/cars/sf-26/" },
+};
+
 export type NavIcon = "home" | "news" | "race" | "rank" | "garage" | "circuit";
 export type NavItem = {
   href: string;

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCircuitGuides } from "@/lib/circuitGuide";
 import { getArticleIds } from "@/lib/news";
 import { getActiveReviews } from "@/lib/reviews";
-import { SITE_URL } from "@/lib/siteConfig";
+import { SHOW_QUIZ, SITE_URL } from "@/lib/siteConfig";
 import { TEAMS } from "@/lib/teams";
 
 export const revalidate = 3600;
@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/season/2026", "yearly", 0.6),
     page("/review", "weekly", 0.7),
     ...reviews.map((r) => page(`/review/${r.slug}`, "yearly", 0.6)),
-    page("/quiz", "weekly", 0.6),
+    ...(SHOW_QUIZ ? [page("/quiz", "weekly", 0.6)] : []),
     page("/news/archive", "daily", 0.4),
     page("/about", "yearly", 0.3),
     page("/privacy", "yearly", 0.2),

@@ -2,13 +2,16 @@
 
 import { useLang } from "@/components/LangProvider";
 import { sns } from "@/lib/data";
-import { SITE_NAME_EN, SITE_NAME_JA } from "@/lib/siteConfig";
+import { SHOW_QUIZ, SITE_NAME_EN, SITE_NAME_JA } from "@/lib/siteConfig";
 import { InstagramLogo, XLogo, YouTubeLogo } from "./SnsIcons";
 import { Keep, SiteLink, T } from "./site/Text";
 
-const LINKS: [href: string, label: string][] = [
+// 日本語だけのページ。英語の入口には出さない
+const JA_ONLY_LINKS: [href: string, label: string][] = [
   ["/review", "レースレビュー"],
-  ["/quiz", "Fラボ検定"],
+  ...(SHOW_QUIZ ? [["/quiz", "Fラボ検定"] as [string, string]] : []),
+];
+const LINKS: [href: string, label: string][] = [
   ["/about", "運営者情報"],
   ["/contact", "お問い合わせ"],
   ["/privacy", "プライバシーポリシー"],
@@ -24,8 +27,7 @@ const SNS = [
 
 export default function Footer() {
   const { site, lang } = useLang();
-  // 日本語だけのページ（レビューと検定）は、英語の入口には出さない
-  const links = site === "en" ? LINKS.slice(2) : LINKS;
+  const links = site === "en" ? LINKS : [...JA_ONLY_LINKS, ...LINKS];
   return (
     <footer className="mt-3 border-t border-[#3a3a3f] bg-ink pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-0 lg:pb-0">
       <div className="mx-auto max-w-[1240px] px-4 py-5 lg:px-6">

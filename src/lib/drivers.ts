@@ -30,7 +30,7 @@ export const DRIVERS: Driver[] = [
       by: "Steffen Prößdorf",
       year: 2026,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010.jpg",
     },
   },
   {
@@ -114,7 +114,7 @@ export const DRIVERS: Driver[] = [
       by: "Steffen Prößdorf",
       year: 2024,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_%28cropped2%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro.jpg",
     },
   },
   {
@@ -156,7 +156,7 @@ export const DRIVERS: Driver[] = [
       by: "Yu Chu Chin",
       year: 2026,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7869%29_%28cropped%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7869%29.jpg",
     },
   },
   {
@@ -184,7 +184,7 @@ export const DRIVERS: Driver[] = [
       by: "Yu Chu Chin",
       year: 2026,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8698%29_cropped.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8698%29.jpg",
     },
   },
   {
@@ -198,7 +198,7 @@ export const DRIVERS: Driver[] = [
       by: "Liauzh",
       year: 2025,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_%28cropped%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday.jpg",
     },
   },
   {
@@ -240,7 +240,7 @@ export const DRIVERS: Driver[] = [
       by: "Yu Chu Chin",
       year: 2026,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8581%29_cropped.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8581%29.jpg",
     },
   },
   {
@@ -296,7 +296,7 @@ export const DRIVERS: Driver[] = [
       by: "Liauzh",
       year: 2025,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_%28cropped%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage.jpg",
     },
   },
   {
@@ -307,10 +307,10 @@ export const DRIVERS: Driver[] = [
     number: 11,
     result2026: { pos: 24, points: 0 },
     photo: {
-      by: "Steffen Prößdorf",
-      year: 2024,
+      by: "XaviYuahanda",
+      year: 2019,
       licence: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3758_by_Stepro_%28cropped%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Sergio_P%C3%A9rez_2019_%28cropped%29.jpg",
     },
   },
   {

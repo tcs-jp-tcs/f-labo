@@ -61,7 +61,7 @@ scripts/          ニュース投入・バナー画像アップロードなど�
 | `/menu`、`/credits` | メニュー、写真・図の出典 |
 | `/en`、`/en/calendar`、`/en/circuits`、`/en/circuits/[slug]` | 英語の入口 |
 | `/circuits`、`/circuits/[slug]` | サーキット図鑑 |
-| `/quiz`、`/quiz/[id]` | Fラボ検定（F1 トリビア） |
+| `/quiz`、`/quiz/[id]` | Fラボ検定（F1 トリビア）。いまは非表示で、開くとホームへ移る（`siteConfig.ts` の `SHOW_QUIZ`） |
 | `/about`、`/contact`、`/privacy` | 運営者情報・お問い合わせ・プライバシーポリシー |
 | `/admin`、`/admin/plan`、`/admin/report`、`/admin/login` | 管理画面（SNS/GA4 の数値、コンテンツプラン、分析レポート、ログイン） |
 | `/api/admin/login`、`/api/admin/logout` | 管理画面のログイン・ログアウト API |

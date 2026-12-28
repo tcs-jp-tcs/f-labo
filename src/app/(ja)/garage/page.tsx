@@ -7,7 +7,7 @@ import { GARAGE_NAME } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: `${GARAGE_NAME.ja} F1全11チームとドライバー`,
-  description: "2027年F1の全11チーム。ロゴを押すとガレージが開いて、2027年のドライバーと、チームを動かす人が見られます。",
+  description: "2027年F1の全11チーム。ロゴを押すとガレージが開いて、2027年のドライバーとチームスタッフ、担当のレースエンジニアが見られます。",
   alternates: { canonical: "/garage" },
 };
 

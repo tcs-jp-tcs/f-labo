@@ -153,7 +153,7 @@ export function DriverImage({ code, className = "", eager = false }: { code: str
       height={600}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
-      className={`object-cover object-[50%_12%] ${className}`}
+      className={`object-cover object-[50%_4%] ${className}`}
     />
   );
 }
