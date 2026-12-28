@@ -148,13 +148,13 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Equipes e pilotos já podem ser vistos.",
     "Equipos y pilotos ya se pueden ver.",
   ],
-  "マシンは、2027年の新車発表とともにオープン。": [
-    "The cars open with the 2027 launches.",
-    "Os carros abrem com os lançamentos de 2027.",
-    "Los coches se abren con las presentaciones de 2027.",
+  "2027年のマシンは、発表のあと順番に登場。": [
+    "The 2027 cars will arrive one by one after their launches.",
+    "Os carros de 2027 chegam um a um, depois dos lançamentos.",
+    "Los coches de 2027 llegarán uno a uno, tras sus presentaciones.",
   ],
   "2027年のマシン": ["2027 car", "Carro de 2027", "Coche de 2027"],
-  新車発表とともにオープン: ["Opens with the car launch", "Abre no lançamento", "Se abre en la presentación"],
+  発表のあと順番に登場: ["Coming here after the launch", "Chega aqui depois do lançamento", "Llegará aquí tras la presentación"],
   発表日はまだ決まっていません: ["Launch date not set yet", "Data ainda não definida", "Fecha aún sin definir"],
   チームを動かす人: ["Who runs the team", "Quem comanda", "Quién dirige"],
   "ドライバーは2027年の顔ぶれ、担当者は2026年12月時点。写真は切り抜いて使っています。": [

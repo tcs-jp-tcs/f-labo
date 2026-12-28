@@ -19,7 +19,7 @@ export default function GaragePage() {
         <p className="px-4 py-3.5 text-[15px] leading-normal font-black lg:px-0 lg:py-5 lg:text-[22px]">
           <T>チームとドライバーは、いま覗けます。</T>
           <br />
-          <T>マシンは、2027年の新車発表とともにオープン。</T>
+          <T>2027年のマシンは、発表のあと順番に登場。</T>
         </p>
         <GarageDoors />
       </div>

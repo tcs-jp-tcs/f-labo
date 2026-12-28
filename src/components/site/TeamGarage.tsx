@@ -46,12 +46,12 @@ export default function TeamGarage({ id }: { id: string }) {
             <div className="flex flex-col gap-1.5 bg-ink px-5 py-3.5 text-center text-white">
               <span className="num text-[30px] leading-tight font-extrabold">{team.car ? <Keep>{team.car}</Keep> : <T>2027年のマシン</T>}</span>
               <span className="text-[15px] font-black">
-                <T>新車発表とともにオープン</T>
+                <T>発表のあと順番に登場</T>
               </span>
               <span className="text-sm font-bold text-fog">
                 {launch ? (
                   <>
-                    <LocalDay day={launch.day} /> <DaysLeft day={launch.day} size="text-lg" className="ms-2" />
+                    <T>新車発表</T> <LocalDay day={launch.day} /> <DaysLeft day={launch.day} size="text-lg" className="ms-2" />
                   </>
                 ) : (
                   <T>発表日はまだ決まっていません</T>
