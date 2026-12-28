@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## このサイトについて
 - F1 を中心としたフォーミュラカーレースのメディアサイト（正式名「フォーミュラ研究所」、略称「Fラボ」）。
-- 本番 URL: https://f-labo.vercel.app
+- 本番 URL: https://formula-labo.com（2027-01-01 の切り替えから。それまでは https://f-labo.vercel.app）。住所は `src/lib/siteConfig.ts` の `SITE_URL`、前の住所からの転送は `REDIRECT_OLD_HOST` で切り替える。
 - ニュース、スケジュール、放送予定、レース結果、順位表、レースレビュー、サーキット図鑑、検定（F1 トリビアクイズ）を掲載している。
 - データ上は F1 / F2 / F3 / SF（スーパーフォーミュラ）/ INDY を扱えるが、現在の表示は `src/lib/displayConfig.ts` で絞っている（結果・スケジュール・順位表・放送予定は F1 のみ、ニュースは INDY を非表示）。DB のデータは消さず、表示だけを止める方針。
 - 日本語のURLに加えて、英語だけの入口 `/en`（ホーム・カレンダー・サーキット図鑑）がある。日本語・英語・ポルトガル語・スペイン語のメニューや見出しは自前の言葉、それ以外の言語と記事本文は Google 翻訳ウィジェットで訳す。

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Section from "@/components/Section";
 import SectionHeader from "@/components/SectionHeader";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "運営者情報",
@@ -81,7 +82,7 @@ export default function AboutPage() {
                 className="font-bold text-white hover:text-flabo-red transition-colors"
                 href="/"
               >
-                https://f-labo.vercel.app
+                {SITE_URL}
               </Link>
             </div>
             <div>

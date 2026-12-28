@@ -7,6 +7,7 @@ import Confetti from "@/components/Confetti";
 import Fireworks from "@/components/Fireworks";
 import PodiumScene from "@/components/PodiumScene";
 import Trophy from "@/components/Trophy";
+import { SITE_URL } from "@/lib/siteConfig";
 import {
   categoryBadge,
   categoryLabel,
@@ -249,7 +250,7 @@ function ResultView({
     day: "numeric",
   });
   const shareText = `Fラボ検定 ${quiz.title.replace("Fラボ検定 ", "")} で${correct}問正解！ランク: ${rank.emoji} ${rank.title} #Fラボ検定 #F1`;
-  const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(`https://f-labo.vercel.app/quiz/${quiz.id}`)}`;
+  const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(`${SITE_URL}/quiz/${quiz.id}`)}`;
 
   return (
     <>
