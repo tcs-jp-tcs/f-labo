@@ -6,7 +6,7 @@ import { LAUNCHES } from "@/lib/season2027";
 import { RACE_ENGINEERS } from "@/lib/raceEngineers";
 import { GARAGE_CARS, GARAGE_NAME, SHOW_TEAM_STAFF } from "@/lib/siteConfig";
 import { HISTORY_AS_OF, TEAM_HISTORY } from "@/lib/teamHistory";
-import { teamById } from "@/lib/teams";
+import { principalOf, teamById } from "@/lib/teams";
 import { DriverImage, Heading, Note, PageTitle, PhotoCredit, TeamMark } from "./Blocks";
 import GarageCar from "./GarageCar";
 import { WRAP } from "./layoutClass";
@@ -144,6 +144,7 @@ export default function TeamGarage({ id }: { id: string }) {
   const launch = LAUNCHES.find((l) => l.team === id);
   const colors = { background: team.color, color: team.ink };
   const car = GARAGE_CARS[id];
+  const principal = principalOf(team);
   const launchText = launch ? (
     <>
       <T>新車発表</T> <LocalDay day={launch.day} /> <DaysLeft day={launch.day} size="text-lg" className="ms-2" />
@@ -173,6 +174,10 @@ export default function TeamGarage({ id }: { id: string }) {
           <p className="flex items-baseline justify-between gap-3 border-t border-line bg-white px-4 py-3 text-ink">
             <Keep className="text-[13px] font-bold text-mute">Power Unit</Keep>
             <Keep className="text-lg font-black">{team.powerUnit}</Keep>
+          </p>
+          <p className="flex items-baseline justify-between gap-3 border-t border-line bg-white px-4 py-3 text-ink">
+            <Keep className="text-[13px] font-bold text-mute">{principal.role}</Keep>
+            <span className="text-lg font-black">{principal.person ? <Name ja={principal.person.name} en={principal.person.nameEn} /> : <Keep>TBA</Keep>}</span>
           </p>
           {car ? (
             <>

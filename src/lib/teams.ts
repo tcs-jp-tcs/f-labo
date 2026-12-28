@@ -210,3 +210,14 @@ export function teamByEn(en?: string): Team | undefined {
   return s ? TEAMS.find((t) => s === t.en.toLowerCase() || s.startsWith(`${t.en.toLowerCase()} `)) : undefined;
 }
 export const teamLogo = (id: string) => `/images/teams/${id}.webp`;
+
+/**
+ * チーム代表の1行。暫定（interim）の人は名前を出さず TBA にする（2026-12-28 の決定）。
+ * アルピーヌには Team Principal の役職がなく、Managing Director をその役職名のまま出す（F1公式のチーム紹介では Briatore と並んで Team Chief の欄にいる）。
+ */
+export function principalOf(team: Team): { role: string; person: Staff | null } {
+  const find = (role: string) => team.staff.find((s) => s.role.startsWith(role));
+  const head = find("Team Principal") ?? find("Managing Director") ?? team.staff[0];
+  const role = head.role.startsWith("Team Principal") ? "Team Principal" : head.role;
+  return { role, person: head.role.includes("interim") ? null : head };
+}
