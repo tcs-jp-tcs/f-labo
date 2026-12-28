@@ -188,19 +188,25 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   "担当者は2026年12月時点。": ["Staff as of December 2026.", "Equipe técnica em dezembro de 2026.", "Personal a diciembre de 2026."],
   チームの歴史: ["Team history", "História da equipe", "Historia del equipo"],
   F1初参戦: ["First F1 season", "Estreia na F1", "Debut en la F1"],
+  いまの参戦の始まり: ["Current team since", "Equipe atual desde", "Equipo actual desde"],
   通算優勝: ["Grand Prix wins", "Vitórias em GPs", "Victorias en GP"],
   優勝: ["Wins", "Vitórias", "Victorias"],
   コンストラクターズタイトル: ["Constructors' titles", "Títulos de construtores", "Títulos de constructores"],
   ドライバーズタイトル: ["Drivers' titles", "Títulos de pilotos", "Títulos de pilotos"],
+  "昔の参戦と前身のチーム（上の数字には入れていません）": [
+    "Earlier entry and predecessor teams (not included above)",
+    "Participação antiga e equipes anteriores (não incluídas acima)",
+    "Participación antigua y equipos anteriores (no incluidos arriba)",
+  ],
   "前身のチーム（上の数字には入れていません）": [
     "Predecessor teams (not included above)",
     "Equipes anteriores (não incluídas acima)",
     "Equipos anteriores (no incluidos arriba)",
   ],
-  "2026年最終戦アブダビGP（12月6日）終了時点。いまのチーム名で走った年だけを数えています。": [
-    "As of the 2026 season finale in Abu Dhabi (6 December). Counts only seasons raced under the current team name.",
-    "Até o fim da temporada de 2026, em Abu Dhabi (6 de dezembro). Conta só as temporadas com o nome atual da equipe.",
-    "Hasta el final de la temporada 2026, en Abu Dabi (6 de diciembre). Solo cuenta las temporadas con el nombre actual del equipo.",
+  "2026年最終戦アブダビGP（12月6日）終了時点。いまの名前で続けて参戦している年だけを数えています。": [
+    "As of the 2026 season finale in Abu Dhabi (6 December). Counts only the current continuous run under this team name.",
+    "Até o fim da temporada de 2026, em Abu Dhabi (6 de dezembro). Conta só o período contínuo atual com este nome de equipe.",
+    "Hasta el final de la temporada 2026, en Abu Dabi (6 de diciembre). Solo cuenta el periodo continuo actual con este nombre de equipo.",
   ],
   撮影: ["Photo", "Foto", "Foto"],
   // ニュース

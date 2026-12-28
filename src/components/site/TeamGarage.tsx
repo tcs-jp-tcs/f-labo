@@ -74,7 +74,7 @@ function HistoryBlock({ id }: { id: string }) {
       <dl className="grid grid-cols-2 gap-px border-b border-line bg-line text-ink">
         <div className="bg-white px-4 py-3">
           <dt className="text-[15px] font-bold">
-            <T>F1初参戦</T>
+            <T>{h.debutYear ? "いまの参戦の始まり" : "F1初参戦"}</T>
           </dt>
           <dd>
             <Keep className="text-[34px] leading-tight font-extrabold">
@@ -82,6 +82,11 @@ function HistoryBlock({ id }: { id: string }) {
               {lang === "ja" && <span className="ms-0.5 text-[15px]">年</span>}
             </Keep>
           </dd>
+          {h.debutYear && (
+            <dd className="text-[13px] text-mute">
+              <T>F1初参戦</T> <Keep className="num text-[15px] font-bold">{h.debutYear}</Keep>
+            </dd>
+          )}
         </div>
         <div className="bg-white px-4 py-3">
           <dt className="text-[15px] font-bold">
@@ -98,7 +103,7 @@ function HistoryBlock({ id }: { id: string }) {
         {h.predecessors && (
           <li className="border-b border-line bg-white px-4 py-3 text-ink">
             <p className="text-[15px] font-bold">
-              <T>前身のチーム（上の数字には入れていません）</T>
+              <T>{h.debutYear ? "昔の参戦と前身のチーム（上の数字には入れていません）" : "前身のチーム（上の数字には入れていません）"}</T>
             </p>
             <ul className="mt-1">
               {h.predecessors.map((p) => (

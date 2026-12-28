@@ -1,6 +1,7 @@
 /**
  * チームの歴史。2026年最終戦アブダビGP（2026年12月6日）終了時点。
- * 数え方は全チーム共通で「いまのチーム名で走った年だけ」。前身のチームの分は predecessors に分け、合計に入れない。
+ * 数え方は全チーム共通で「いまの名前で続けて参戦している年だけ」。前身のチームと、間が空いた昔の参戦
+ * （メルセデス1954〜1955年、アストンマーティン1959〜1960年）は predecessors に分け、合計に入れない。
  *
  * 確かめたもの（2026年12月28日）:
  * - F1公式の各チームのページ formula1.com/en/teams/… （勝利数とコンストラクターズタイトルの回数）
@@ -10,16 +11,19 @@
  * F1公式と違うところ:
  * - フェラーリの勝利数は F1公式が251、Wikipedia と Tracing Insights が250。F1公式に合わせて 251（2026-12-28 の決定）。
  *   同じ数え方で数字が食い違うときは F1公式を使う。
- * - メルセデスの勝利数は F1公式が135。1954〜1955年の9勝が入っていないので、足した144を使っている。
+ * - メルセデスは F1公式の135勝（2010年から）。1954〜1955年の9勝は下の欄に分ける（2026-12-28 の決定）。
  * - F1公式の「First Team Entry」と勝利数は、前身を含めるかどうかがチームごとに違うので、そのままは使っていない。
  *   （例: アルピーヌは初参戦1986年・21勝・タイトル2回。ルノーの20勝と2005年・2006年が入っている）
  */
-export const HISTORY_AS_OF = "2026年最終戦アブダビGP（12月6日）終了時点。いまのチーム名で走った年だけを数えています。";
+export const HISTORY_AS_OF = "2026年最終戦アブダビGP（12月6日）終了時点。いまの名前で続けて参戦している年だけを数えています。";
 
 type Titles = { constructors: number[]; drivers: number[] };
 export type Predecessor = Partial<Titles> & { ja: string; en: string; years: string; wins: number };
 export type TeamHistory = Titles & {
+  /** いまの名前での参戦が始まった年 */
   firstYear: number;
+  /** 間が空いた昔の参戦があるチームの、本当の初参戦の年 */
+  debutYear?: number;
   wins: number;
   /** 古い順 */
   predecessors?: Predecessor[];
@@ -27,12 +31,14 @@ export type TeamHistory = Titles & {
 
 export const TEAM_HISTORY: Record<string, TeamHistory> = {
   mercedes: {
-    firstYear: 1954,
-    wins: 144,
+    firstYear: 2010,
+    debutYear: 1954,
+    wins: 135,
     constructors: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2026],
-    // 1954年のファンジオは、開幕の2戦がマセラティ、残りがメルセデス
-    drivers: [1954, 1955, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2026],
+    drivers: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2026],
     predecessors: [
+      // 1954年のファンジオは、開幕の2戦がマセラティ、残りがメルセデス
+      { ja: "メルセデス", en: "Mercedes", years: "1954–1955", wins: 9, drivers: [1954, 1955] },
       { ja: "ティレル", en: "Tyrrell", years: "1970–1998", wins: 23, constructors: [1971], drivers: [1971, 1973] },
       { ja: "BAR", en: "BAR", years: "1999–2005", wins: 0 },
       { ja: "ホンダ", en: "Honda", years: "2006–2008", wins: 1 },
@@ -107,12 +113,13 @@ export const TEAM_HISTORY: Record<string, TeamHistory> = {
     drivers: [1980, 1982, 1987, 1992, 1993, 1996, 1997],
   },
   astonmartin: {
-    // 1959〜1960年に参戦し、2021年に戻った
-    firstYear: 1959,
+    firstYear: 2021,
+    debutYear: 1959,
     wins: 0,
     constructors: [],
     drivers: [],
     predecessors: [
+      { ja: "アストンマーティン", en: "Aston Martin", years: "1959–1960", wins: 0 },
       { ja: "ジョーダン", en: "Jordan", years: "1991–2005", wins: 4 },
       { ja: "ミッドランド", en: "Midland", years: "2006", wins: 0 },
       { ja: "スパイカー", en: "Spyker", years: "2007", wins: 0 },
