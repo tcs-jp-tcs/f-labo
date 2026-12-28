@@ -69,3 +69,12 @@ export const NAV_EN: NavItem[] = [
   { href: "/en/calendar", label: "カレンダー", icon: "race" },
   { href: "/en/circuits", label: "コース", icon: "circuit" },
 ];
+
+/** 3Dマシンの後ろに敷く「F-LABO」の文字の濃さ（0〜1）。0 で消える */
+export const CAR_BACKDROP_OPACITY = 0.1;
+
+/**
+ * ガレージの「チームスタッフ」（代表・技術責任者・レースエンジニア）を出すかどうか。2026-12-28 に外した。
+ * データは lib/teams.ts の staff と lib/raceEngineers.ts に残してあり、true にすると「チームの歴史」の下に戻る。
+ */
+export const SHOW_TEAM_STAFF: boolean = false;

@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { CAR_BACKDROP_OPACITY, SITE_NAME_EN, SITE_URL } from "./siteConfig";
 
 type Vec = [number, number, number];
 
@@ -111,6 +112,63 @@ async function readCar(url: string, signal: AbortSignal) {
   return out.buffer;
 }
 
+/**
+ * 車の後ろの背景に敷く、サイトの名前とアドレス。スクリーンショットの悪用よけ。
+ * 車と同じ絵の中に、車より先に描くので、車の上には載らない。大きさは画面に対して固定で、拡大しても車のまわりに残る。
+ */
+function backdrop(font: string) {
+  const host = new URL(SITE_URL).host;
+  const TILE = { w: 250, h: 150 }; // くり返しの1枚（画面上のpx）。名前が2つ、互い違いに入る
+  const SHARP = 3;
+  const el = document.createElement("canvas");
+  el.width = TILE.w * SHARP;
+  el.height = TILE.h * SHARP;
+  const c = el.getContext("2d");
+  if (c) {
+    c.scale(SHARP, SHARP);
+    c.textAlign = "center";
+    c.fillStyle = "#000";
+    for (const [x, y] of [
+      [TILE.w / 4, 38],
+      [(TILE.w * 3) / 4, 38 + TILE.h / 2],
+    ]) {
+      c.font = `900 26px ${font}`;
+      c.fillText(SITE_NAME_EN, x, y);
+      c.font = `900 11px ${font}`;
+      c.fillText(host, x, y + 16);
+    }
+  }
+  const map = new THREE.CanvasTexture(el);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  const sheet = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map, opacity: CAR_BACKDROP_OPACITY, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }),
+  );
+  const scene = new THREE.Scene().add(sheet);
+  const camera = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
+  return {
+    scene,
+    camera,
+    resize(w: number, h: number) {
+      camera.right = w;
+      camera.top = h;
+      camera.updateProjectionMatrix();
+      sheet.scale.set(w, h, 1);
+      sheet.position.set(w / 2, h / 2, 0);
+      // ななめに敷く
+      const [cos, sin] = [Math.cos(0.3), Math.sin(0.3)];
+      const { position, uv } = sheet.geometry.attributes;
+      for (let i = 0; i < uv.count; i++) {
+        const x = position.getX(i) * w;
+        const y = position.getY(i) * h;
+        uv.setXY(i, (x * cos + y * sin) / TILE.w, (y * cos - x * sin) / TILE.h);
+      }
+      uv.needsUpdate = true;
+    },
+  };
+}
+
 function disposeAll(root: THREE.Object3D) {
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -132,6 +190,8 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
   const canvas = renderer.domElement;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.autoClear = false; // 背景の文字を描いてから、マシンを重ねて描く
+  const back = backdrop(getComputedStyle(o.stage).fontFamily);
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", o.label);
@@ -169,6 +229,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     o.stage.removeEventListener("wheel", onWheel, true);
     controls.dispose();
     disposeAll(scene);
+    disposeAll(back.scene);
     env.dispose();
     renderer.dispose();
     canvas.remove();
@@ -267,6 +328,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     const h = o.stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h);
+    back.resize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     controls.maxDistance = Math.max(...VIEWS.map((v) => poseOf(v).ball.radius)) * 1.3;
@@ -304,6 +366,8 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     controls.target.clamp(box.min, box.max); // 2本指でずらしても見失わない
     if (dirty) {
       dirty = false;
+      renderer.clear();
+      renderer.render(back.scene, back.camera);
       renderer.render(scene, camera);
     }
   };

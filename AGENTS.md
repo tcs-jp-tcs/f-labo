@@ -38,7 +38,7 @@ src/
   lib/            データ取得層（Supabase）・設定・型（data.ts）
     siteConfig.ts   名前・下のボタン・ロゴと顔写真の表示をまとめて切り替える設定
     i18n.ts         自前の訳（日本語 → 英・葡・西）
-    season2027.ts / teams.ts / drivers.ts   日程・新車発表・チーム・ドライバー
+    season2027.ts / teams.ts / teamHistory.ts / drivers.ts   日程・新車発表・チーム・チームの歴史・ドライバー
   proxy.ts        /admin 配下の認証（Next.js 16 で middleware.ts から改称）
 public/
   circuit-maps/   サーキット図鑑の「動くコースマップ」HTML（{map_embed_key}.html）

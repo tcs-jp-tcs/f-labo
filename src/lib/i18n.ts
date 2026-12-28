@@ -180,10 +180,27 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Engenheiro em 2026. 2027 ainda não anunciado",
     "Ingeniero en 2026. 2027 aún sin anunciar",
   ],
-  "ドライバーは2027年の顔ぶれ、担当者は2026年12月時点。写真は切り抜いて使っています。": [
-    "2027 driver line-ups; staff as of December 2026. Photos are cropped.",
-    "Pilotos de 2027; equipe técnica em dezembro de 2026. Fotos recortadas.",
-    "Pilotos de 2027; personal a diciembre de 2026. Fotos recortadas.",
+  "ドライバーは2027年の顔ぶれ。写真は切り抜いて使っています。": [
+    "2027 driver line-ups. Photos are cropped.",
+    "Pilotos de 2027. Fotos recortadas.",
+    "Pilotos de 2027. Fotos recortadas.",
+  ],
+  "担当者は2026年12月時点。": ["Staff as of December 2026.", "Equipe técnica em dezembro de 2026.", "Personal a diciembre de 2026."],
+  チームの歴史: ["Team history", "História da equipe", "Historia del equipo"],
+  F1初参戦: ["First F1 season", "Estreia na F1", "Debut en la F1"],
+  通算優勝: ["Grand Prix wins", "Vitórias em GPs", "Victorias en GP"],
+  優勝: ["Wins", "Vitórias", "Victorias"],
+  コンストラクターズタイトル: ["Constructors' titles", "Títulos de construtores", "Títulos de constructores"],
+  ドライバーズタイトル: ["Drivers' titles", "Títulos de pilotos", "Títulos de pilotos"],
+  "前身のチーム（上の数字には入れていません）": [
+    "Predecessor teams (not included above)",
+    "Equipes anteriores (não incluídas acima)",
+    "Equipos anteriores (no incluidos arriba)",
+  ],
+  "2026年最終戦アブダビGP（12月6日）終了時点。いまのチーム名で走った年だけを数えています。": [
+    "As of the 2026 season finale in Abu Dhabi (6 December). Counts only seasons raced under the current team name.",
+    "Até o fim da temporada de 2026, em Abu Dhabi (6 de dezembro). Conta só as temporadas com o nome atual da equipe.",
+    "Hasta el final de la temporada 2026, en Abu Dabi (6 de diciembre). Solo cuenta las temporadas con el nombre actual del equipo.",
   ],
   撮影: ["Photo", "Foto", "Foto"],
   // ニュース

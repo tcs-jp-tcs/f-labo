@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!team) return {};
   const drivers = team.drivers.map((c) => driverByCode(c)?.jaFull).join("、");
   return {
-    title: `${team.ja}のガレージ 2027年のドライバーとスタッフ`,
-    description: `${team.ja}の2027年のドライバーは${drivers}。2026年は${team.result2026.pos}位・${team.result2026.points}点。代表や技術責任者も紹介。`,
+    title: `${team.ja}のガレージ 2027年のドライバーとチームの歴史`,
+    description: `${team.ja}の2027年のドライバーは${drivers}。2026年は${team.result2026.pos}位・${team.result2026.points}点。F1初参戦の年、通算優勝、タイトル獲得の年も紹介。`,
     alternates: { canonical: `/garage/${team.id}` },
   };
 }
