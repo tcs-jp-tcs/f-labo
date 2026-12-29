@@ -11,6 +11,7 @@ import StandingsCard from "@/components/StandingsCard";
 import SectionHeader from "@/components/SectionHeader";
 import Section from "@/components/Section";
 import MainLogo from "@/components/MainLogo";
+import NewSiteNotice from "@/components/NewSiteNotice";
 import type { ScheduleItem } from "@/lib/data";
 import { getActiveNews } from "@/lib/news";
 import { getActiveEmbeds } from "@/lib/embeds";
@@ -89,6 +90,7 @@ export default async function HomePage() {
           <p className="text-xs md:text-sm text-flabo-grey mt-2.5">
             F1・F2・F3・スーパーフォーミュラ
           </p>
+          <NewSiteNotice />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-5">
           {featuredNews && <HeroFeature item={featuredNews} />}

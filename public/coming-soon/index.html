@@ -29,6 +29,19 @@ main{flex:1;display:flex;flex-direction:column}
 .lights i.on{background:radial-gradient(circle at 42% 35%,#ffd2c4,#ff4a30 45%,#e10600)}
 h1{font-family:Saira,system-ui,sans-serif;font-weight:900;text-align:center;font-size:clamp(62px,19vw,150px);line-height:.86;letter-spacing:-.01em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .date{font-family:Saira,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,8.5vw,56px);line-height:1;background:#0b0b0d;padding:8px 18px 9px}
+.gap{display:none}
+/* 12月31日0:00（日本時間）から: シャッターが半分開く */
+.half .bay{flex-direction:column;min-height:560px}
+.half .shutter{flex:1 1 0;min-height:290px;gap:14px;padding:18px 10px 30px;box-shadow:none;z-index:1}
+.half h1{font-size:clamp(54px,16vw,112px)}
+.half .date{font-size:clamp(26px,7.5vw,44px);padding:6px 16px 7px}
+.half .lights i{width:clamp(24px,7.5vw,36px)}
+.half .gap{display:block;flex:1 1 0;min-height:250px;position:relative;overflow:hidden;border-left:10px solid #26262c;border-right:10px solid #26262c;box-shadow:0 6px 0 #ffd9a0,0 10px 26px 4px rgba(255,190,110,.55);background:radial-gradient(ellipse 420px 190px at 50% 30%,rgba(255,196,120,.75),rgba(255,170,90,0)),linear-gradient(to bottom,#2a1c12 0 62%,#5a3d25 62%,#8d6640 100%)}
+.gap img{position:absolute;bottom:0;left:50%;margin-left:-368px}
+.half .gap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.10) 0 2px,rgba(0,0,0,0) 2px 38px,rgba(0,0,0,.42) 38px 42px),#e10600;border-bottom:16px solid #17171b;transform:translateY(-101%);animation:lift 2.6s cubic-bezier(.5,0,.2,1)}
+@media (min-width:700px){.half h1{font-size:104px}.half h1 br{display:none}}
+@keyframes lift{0%,15%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+@media (prefers-reduced-motion:reduce){.half .gap::after{animation:none}}
 .floor{width:100%;max-width:760px;margin:0 auto;padding:30px 20px 28px}
 .panel{background:#0b0b0d;padding:16px}
 .en{font-size:19px;font-weight:800;line-height:1.35}
@@ -49,10 +62,10 @@ a.now:focus-visible{outline:3px solid #e10600;outline-offset:3px}
 <header class="sign"><img src="/coming-soon/emblem.png" alt=""><div>フォーミュラ研究所<small>F-LABO</small></div></header>
 <main>
   <div class="bay"><div class="shutter">
-    <div class="lights" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-    <h1>COMING<br>SOON</h1>
+    <div class="lights" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i id="l5"></i></div>
+    <h1>COMING <br>SOON</h1>
     <p class="date">1.1.2027</p>
-  </div></div>
+  </div><div class="gap"><img src="/coming-soon/car.webp" width="720" height="345" alt="" loading="lazy"></div></div>
   <div class="floor"><div class="panel">
     <p class="en" lang="en">Our new F1 site opens January 1, 2027, 00:00 Japan time.</p>
     <p class="ja">新しいサイトは、2027年1月1日 0:00（日本時間）にオープンします。</p>
@@ -68,9 +81,10 @@ a.now:focus-visible{outline:3px solid #e10600;outline-offset:3px}
 </main>
 <script>
 (function(){
-  var open=Date.UTC(2026,11,31,15),$=function(i){return document.getElementById(i)},reloading=false;
+  var open=Date.UTC(2026,11,31,15),half=Date.UTC(2026,11,30,15),$=function(i){return document.getElementById(i)},reloading=false;
   try{$("lt").textContent=new Intl.DateTimeFormat(navigator.language,{weekday:"short",year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(open);$("local").hidden=false}catch(e){}
   function tick(){
+    if(Date.now()>=half&&!document.body.classList.contains("half")){document.body.classList.add("half");$("l5").className="on"}
     var t=Math.floor((open-Date.now())/1000);
     if(t<=0){
       $("count").hidden=true;$("local").hidden=true;$("soon").hidden=false;
