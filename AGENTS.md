@@ -57,6 +57,7 @@ scripts/          ニュース投入・バナー画像アップロードなど�
 | `/standings` | 順位表 |
 | `/review`、`/review/[slug]` | レースレビュー |
 | `/garage`、`/garage/[team]` | ピットガレージ（チーム・ドライバー。2027年の車はシャッターの向こう） |
+| `/museum`、`/museum/[car]` | ミュージアム（往年の名車の3D）。車は `lib/museum.ts` と `public/cars/{id}/`、表示は `siteConfig.ts` の `SHOW_MUSEUM` |
 | `/season/2026` | 2026年の振り返り（最終戦のラップチャート） |
 | `/menu`、`/credits` | メニュー、写真・図の出典 |
 | `/en`、`/en/calendar`、`/en/circuits`、`/en/circuits/[slug]` | 英語の入口 |
