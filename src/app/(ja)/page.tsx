@@ -9,6 +9,7 @@ import { Name, Place, T } from "@/components/site/Text";
 import { TrackHero, TrackNote } from "@/components/site/Track";
 import { getAffiliateBanners } from "@/lib/affiliateBanners";
 import { altLinks } from "@/lib/altLinks";
+import SnsLinks from "@/components/site/SnsLinks";
 import { getCircuitGuides } from "@/lib/circuitGuide";
 import { getActiveEmbeds } from "@/lib/embeds";
 import { getActiveNews } from "@/lib/news";
@@ -122,9 +123,10 @@ export default async function HomePage() {
       {embeds.length > 0 && (
         <div className={WRAP}>
           <h2 className="px-4 pt-3 pb-2 text-xl font-black">
-            <T>動画</T>
+            <T>動画でみるF1</T>
           </h2>
-          <div className="px-4 pb-5">
+          <div className="flex flex-col gap-5 px-4 pb-5">
+            <SnsLinks />
             <EmbedList embeds={embeds} />
           </div>
         </div>

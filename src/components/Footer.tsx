@@ -1,9 +1,8 @@
 "use client";
 
 import { useLang } from "@/components/LangProvider";
-import { sns } from "@/lib/data";
 import { SHOW_QUIZ, SITE_NAME_EN, SITE_NAME_JA } from "@/lib/siteConfig";
-import { InstagramLogo, XLogo, YouTubeLogo } from "./SnsIcons";
+import { SNS } from "./site/SnsLinks";
 import { Keep, SiteLink, T } from "./site/Text";
 
 // 日本語だけのページ。英語の入口には出さない
@@ -16,13 +15,6 @@ const LINKS: [href: string, label: string][] = [
   ["/contact", "お問い合わせ"],
   ["/privacy", "プライバシーポリシー"],
   ["/credits", "写真・図の出典"],
-];
-
-// 表示順は X → Instagram → YouTube。TikTok は掲載しない。
-const SNS = [
-  { ...sns.x, name: "X", Logo: XLogo },
-  { ...sns.instagram, name: "Instagram", Logo: InstagramLogo },
-  { ...sns.youtube, name: "YouTube", Logo: YouTubeLogo },
 ];
 
 export default function Footer() {
