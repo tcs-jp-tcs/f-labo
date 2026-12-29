@@ -8,38 +8,35 @@ import { TeamMark } from "./Blocks";
 import { Arrow } from "./Icons";
 import { DaysLeft, Keep, LocalDay, Name, Place, SiteLink, T, When } from "./Text";
 
-/** カレンダーの行。日本GPは赤 */
+/** カレンダーの行 */
 export function CalendarRows({ rounds }: { rounds: Round[] }) {
   return (
     <ol>
-      {rounds.map((r) => {
-        const home = r.slug === "suzuka";
-        return (
-          <li key={r.round} className={`border-b border-line ${home ? "bg-flabo-red text-white" : "bg-white text-ink"}`}>
-            <SiteLink href={`/circuits/${r.slug}`} className="grid min-h-14 grid-cols-[24px_minmax(0,1fr)_auto_14px] items-center gap-2 px-4 py-1.5 hover:underline">
-              <Keep className="num text-lg font-extrabold">{r.round}</Keep>
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[17px] leading-tight font-black">
-                <Place ja={r.ja} en={r.en} />
-                {r.sprint && (
-                  <span className={`px-1.5 py-0.5 text-xs font-bold ${home ? "bg-white text-ink" : "bg-ink text-white"}`}>
-                    <Name ja="スプリント" en="Sprint" />
-                  </span>
-                )}
-              </span>
-              <span className="num text-end text-lg leading-tight font-extrabold">
-                <When ts={r.race} style="md" />
-                <span className="ms-1 text-[13px] font-semibold">
-                  <When ts={r.race} style="weekday" />
+      {rounds.map((r) => (
+        <li key={r.round} className="border-b border-line bg-white text-ink">
+          <SiteLink href={`/circuits/${r.slug}`} className="grid min-h-14 grid-cols-[24px_minmax(0,1fr)_auto_14px] items-center gap-2 px-4 py-1.5 hover:underline">
+            <Keep className="num text-lg font-extrabold">{r.round}</Keep>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[17px] leading-tight font-black">
+              <Place ja={r.ja} en={r.en} />
+              {r.sprint && (
+                <span className="bg-ink px-1.5 py-0.5 text-xs font-bold text-white">
+                  <Name ja="スプリント" en="Sprint" />
                 </span>
-                <span className="ms-2.5 inline-block min-w-[46px]">
-                  <When ts={r.race} style="time" />
-                </span>
+              )}
+            </span>
+            <span className="num text-end text-lg leading-tight font-extrabold">
+              <When ts={r.race} style="md" />
+              <span className="ms-1 text-[13px] font-semibold">
+                <When ts={r.race} style="weekday" />
               </span>
-              <Arrow size={14} />
-            </SiteLink>
-          </li>
-        );
-      })}
+              <span className="ms-2.5 inline-block min-w-[46px]">
+                <When ts={r.race} style="time" />
+              </span>
+            </span>
+            <Arrow size={14} />
+          </SiteLink>
+        </li>
+      ))}
     </ol>
   );
 }
