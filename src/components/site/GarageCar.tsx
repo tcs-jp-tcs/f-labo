@@ -1,12 +1,52 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useT } from "@/components/LangProvider";
 import type { CarViewer } from "@/lib/carViewer";
 import type { GarageCarInfo } from "@/lib/siteConfig";
 import { Keep, T } from "./Text";
 
 const VIEWS = ["ななめ前", "横", "後ろ", "真上", "運転席"];
+
+export type Poster = {
+  src: string;
+  /** 飛んでくる前にあった場所（画面上の位置）。ないときは、その場で小さい所から大きくなる */
+  from: () => DOMRect | null;
+};
+
+/** 3Dを読み込む間、同じ向きの写真を大きく出しておく。3Dの用意ができたら入れ替わる */
+function PosterCar({ poster, gone }: { poster: Poster; gone: boolean }) {
+  const img = useRef<HTMLImageElement>(null);
+  const { src, from } = poster;
+  useLayoutEffect(() => {
+    const el = img.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.style.opacity = "0";
+    // ページの先頭へ戻る動きが済んでから、位置を測って飛ばす
+    const raf = requestAnimationFrame(() => {
+      el.style.opacity = "";
+      const to = el.getBoundingClientRect();
+      const at = from();
+      const start = at
+        ? `translate(${at.left + at.width / 2 - to.left - to.width / 2}px, ${at.top + at.height / 2 - to.top - to.height / 2}px) scale(${at.width / to.width})`
+        : "scale(.5)";
+      el.animate([{ transform: start, opacity: at ? 1 : 0 }, { transform: "scale(1.06)", opacity: 1, offset: 0.75 }, { transform: "none" }], {
+        duration: at ? 750 : 500,
+        easing: "cubic-bezier(.2,.75,.25,1)",
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      el.style.opacity = "";
+    };
+  }, [src, from]);
+  return (
+    <div aria-hidden className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-500 ${gone ? "opacity-0" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- 大きさを合わせて書き出してある画像 */}
+      <img ref={img} src={src} alt="" className="h-[80%] w-[94%] object-contain" />
+    </div>
+  );
+}
 
 /**
  * シャッターの開いたガレージ。中の3Dマシンを指で回せる。
@@ -18,6 +58,8 @@ export default function GarageCar({
   caption = "2026年のマシン",
   loadingText = "ガレージを開けています",
   note = "なぞると回ります。Fラボの手作り3Dで、フェラーリやF1の公式のものではありません。",
+  height = "h-[300px] lg:h-[430px]",
+  poster,
 }: {
   car: GarageCarInfo;
   color: string;
@@ -25,10 +67,15 @@ export default function GarageCar({
   caption?: string;
   loadingText?: string;
   note?: string;
+  /** 3Dを出す場所の高さ */
+  height?: string;
+  /** 渡すと、シャッターの代わりにこの写真が大きく出てくる */
+  poster?: Poster;
 }) {
   const t = useT();
   const label = `${car.name} 3D`;
   const { dir, cockpit } = car;
+  const close = !!poster;
   const stage = useRef<HTMLDivElement>(null);
   const viewer = useRef<CarViewer | null>(null);
   const [status, setStatus] = useState<"loading" | "open" | "failed">("loading");
@@ -49,6 +96,7 @@ export default function GarageCar({
             dir,
             label,
             cockpit,
+            close,
             onProgress: setProgress,
             onState: (v, spin) => {
               setView(v);
@@ -74,7 +122,7 @@ export default function GarageCar({
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [dir, label, cockpit]);
+  }, [dir, label, cockpit, close]);
 
   // 画面いっぱいの間は、後ろのページを動かさない。Esc でも閉じる
   useEffect(() => {
@@ -93,7 +141,7 @@ export default function GarageCar({
   const open = status === "open";
   return (
     <div data-full={full || undefined} className={`flex flex-col bg-white text-ink ${full ? "fixed inset-0 z-[100] pb-[env(safe-area-inset-bottom)]" : ""}`}>
-      <div className={`relative overflow-hidden bg-[radial-gradient(120%_85%_at_50%_52%,#fbfaf9_0%,#e9e7e4_48%,#c4c1bd_100%)] ${full ? "min-h-0 flex-1" : "h-[300px] lg:h-[430px]"}`}>
+      <div className={`relative ${poster ? "" : "overflow-hidden"} bg-[radial-gradient(120%_85%_at_50%_52%,#fbfaf9_0%,#e9e7e4_48%,#c4c1bd_100%)] ${full ? "min-h-0 flex-1" : height}`}>
         <div ref={stage} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
         <p className="pointer-events-none absolute start-3 top-2.5 leading-tight font-black">
           <span className="block text-[13px]">
@@ -114,20 +162,36 @@ export default function GarageCar({
             </button>
           </div>
         )}
-        <div
-          aria-hidden={open}
-          className={`shutter absolute inset-0 flex items-center justify-center border-b-[9px] border-ink transition-transform duration-[1400ms] ease-in-out motion-reduce:duration-0 ${open ? "pointer-events-none -translate-y-full" : ""}`}
-          style={{ backgroundColor: color }}
-        >
-          <div role="status" className="flex flex-col gap-2 bg-ink px-5 py-3.5 text-center text-[15px] font-black text-white">
-            <T>{status === "failed" ? "この端末では3Dを表示できませんでした" : loadingText}</T>
-            {status === "loading" && (
-              <span className="block h-1.5 w-full bg-[#3a3a3f]">
-                <span className="block h-full bg-white transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
-              </span>
-            )}
+        {poster && <PosterCar poster={poster} gone={open} />}
+        {poster ? (
+          !open && (
+            <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center">
+              <div role="status" className="flex flex-col gap-1.5 bg-ink px-4 py-2.5 text-center text-[13px] font-black text-white">
+                <T>{status === "failed" ? "この端末では3Dを表示できませんでした" : loadingText}</T>
+                {status === "loading" && (
+                  <span className="block h-1.5 w-full bg-[#3a3a3f]">
+                    <span className="block h-full bg-white transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+                  </span>
+                )}
+              </div>
+            </div>
+          )
+        ) : (
+          <div
+            aria-hidden={open}
+            className={`shutter absolute inset-0 flex items-center justify-center border-b-[9px] border-ink transition-transform duration-[1400ms] ease-in-out motion-reduce:duration-0 ${open ? "pointer-events-none -translate-y-full" : ""}`}
+            style={{ backgroundColor: color }}
+          >
+            <div role="status" className="flex flex-col gap-2 bg-ink px-5 py-3.5 text-center text-[15px] font-black text-white">
+              <T>{status === "failed" ? "この端末では3Dを表示できませんでした" : loadingText}</T>
+              {status === "loading" && (
+                <span className="block h-1.5 w-full bg-[#3a3a3f]">
+                  <span className="block h-full bg-white transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+                </span>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
       <div className="grid grid-cols-3 gap-1 border-b border-line p-1.5 sm:grid-cols-6">
         {VIEWS.map((name, i) => (

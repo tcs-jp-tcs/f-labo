@@ -44,6 +44,8 @@ type Options = {
   label: string;
   /** 「運転席」で見る所。車ごとに運転席の前後の位置が違う */
   cockpit?: Vec;
+  /** 車が枠いっぱいになるまで寄る（ミュージアム） */
+  close?: boolean;
   onProgress: (ratio: number) => void;
   /** 選ばれている角度（-1 はなし）と、自動で回っているか */
   onState: (view: number, spinning: boolean) => void;
@@ -273,8 +275,35 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     }
     return far;
   };
+  /** 車の形そのものが枠いっぱいに入る距離と、真ん中に見る所。fitDistance は車を囲む箱で測るので、まわりが余る */
+  const outline: THREE.Vector3[] = [];
+  const fitClose = (dir: THREE.Vector3): Pose => {
+    const cam = camera.clone();
+    const target = box.getCenter(new THREE.Vector3());
+    const p = new THREE.Vector3();
+    let far = fitDistance(dir, target);
+    for (let i = 0; i < 6; i++) {
+      cam.position.copy(target).addScaledVector(dir, far);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      let [x0, x1, y0, y1] = [1, -1, 1, -1];
+      for (const q of outline) {
+        p.copy(q).project(cam);
+        x0 = Math.min(x0, p.x);
+        x1 = Math.max(x1, p.x);
+        y0 = Math.min(y0, p.y);
+        y1 = Math.max(y1, p.y);
+      }
+      const half = far * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+      target.addScaledVector(p.setFromMatrixColumn(cam.matrixWorld, 0), ((x0 + x1) / 2) * half * cam.aspect);
+      target.addScaledVector(p.setFromMatrixColumn(cam.matrixWorld, 1), ((y0 + y1) / 2) * half);
+      far *= Math.max((x1 - x0) / 2 / 0.94, (y1 - y0) / 2 / 0.8);
+    }
+    return { target, ball: new THREE.Spherical().setFromVector3(dir.clone().multiplyScalar(far)) };
+  };
   const poseOf = ({ dir: d, at, dist }: (typeof VIEWS)[number]): Pose => {
     const dir = new THREE.Vector3(...d).normalize();
+    if (o.close && !dist && outline.length) return fitClose(dir);
     const target = at ? new THREE.Vector3(...at) : box.getCenter(new THREE.Vector3());
     const far = dist ? dist * Math.max(1, 0.8 / camera.aspect) : fitDistance(dir, target);
     return { target, ball: new THREE.Spherical().setFromVector3(dir.multiplyScalar(far)) };
@@ -297,6 +326,13 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
   };
   const setSpin = (on: boolean) => {
     controls.autoRotate = on;
+    if (!on || !o.close) return;
+    // 横を向いたときにはみ出さない距離まで下がってから回す
+    const from = poseNow();
+    const target = box.getCenter(new THREE.Vector3());
+    const ball = from.ball.clone();
+    ball.radius = Math.max(ball.radius, fitDistance(new THREE.Vector3(0, 0.25, 1).normalize(), target));
+    move = { from, to: { target, ball }, start: performance.now(), time: 700 };
   };
 
   // ページの中では、ホイールはページのスクロールに使う。拡大はボタンか、画面いっぱいのときに
@@ -415,6 +451,13 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     });
     scene.add(gltf.scene);
     box.setFromObject(gltf.scene);
+    if (o.close)
+      gltf.scene.traverse((part) => {
+        if (!(part instanceof THREE.Mesh)) return;
+        const at = part.geometry.getAttribute("position");
+        const step = Math.max(1, Math.floor(at.count / 60));
+        for (let i = 0; i < at.count; i += step) outline.push(new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(part.matrixWorld));
+      });
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(7.2, 7.2),
@@ -443,7 +486,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
   resize();
   resizer.observe(o.stage);
   watcher.observe(o.stage);
-  setSpin(!calm); // 最初はゆっくり回り、触ったら止まる
+  setSpin(!calm && !o.close); // 最初はゆっくり回り、触ったら止まる。ミュージアムは大きく見せたまま待つ
   tell();
 
   return {

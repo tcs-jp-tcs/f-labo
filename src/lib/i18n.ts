@@ -169,20 +169,15 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Carro clássico",
     "Coche clásico",
   ],
-  "最初の展示は、セナ対プロスト。": [
-    "First exhibition: Senna vs Prost.",
-    "Primeira exposição: Senna x Prost.",
-    "Primera exposición: Senna contra Prost.",
+  "車を押すと、大きく出てきます。": [
+    "Tap a car to bring it up close.",
+    "Toque em um carro para vê-lo de perto.",
+    "Toca un coche para verlo de cerca.",
   ],
-  "車を押すと、好きな角度から見られます。": [
-    "Tap a car to see it from any angle.",
-    "Toque em um carro para vê-lo de qualquer ângulo.",
-    "Toca un coche para verlo desde cualquier ángulo.",
-  ],
-  "展示室を開けています": [
-    "Opening the exhibit",
-    "Abrindo a exposição",
-    "Abriendo la sala",
+  "3Dを用意しています": [
+    "Getting the 3D ready",
+    "Preparando o 3D",
+    "Preparando el 3D",
   ],
   "なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。たばこの広告は入れていません。": [
     "Drag to rotate. Hand-made 3D by F-LABO, not an official team or F1 product. Tobacco advertising is left out.",
@@ -219,15 +214,25 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Bateu com Prost na chicane de Suzuka",
     "Chocó con Prost en la chicane de Suzuka",
   ],
-  "同じチームのセナに勝ち、3度目の王者に": [
-    "Beat team-mate Senna to a third title",
-    "Venceu o companheiro Senna e foi tricampeão",
-    "Venció a su compañero Senna y logró su tercer título",
-  ],
   "セナが2度目の王者になった車": [
     "The car of Senna's second title",
     "O carro do segundo título de Senna",
     "El coche del segundo título de Senna",
+  ],
+  "マンセルを初めての王者にした車": [
+    "The car that made Mansell champion for the first time",
+    "O carro que deu a Mansell seu primeiro título",
+    "El coche que dio a Mansell su primer título",
+  ],
+  "コンピューターで車の高さを保つ「アクティブサスペンション」を積んだ車。16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。": [
+    "It carried active suspension, a computer-controlled system that keeps the car at the right height. It won 10 of 16 races and took both the drivers' and constructors' titles.",
+    "Tinha suspensão ativa, um sistema controlado por computador que mantém o carro na altura certa. Venceu 10 das 16 corridas e conquistou os títulos de pilotos e de construtores.",
+    "Llevaba suspensión activa, un sistema controlado por ordenador que mantiene el coche a la altura correcta. Ganó 10 de las 16 carreras y logró los títulos de pilotos y de constructores.",
+  ],
+  "マンセルはこの車で9勝。1シーズンに9勝したのは、F1で初めてでした。5戦を残した第11戦ハンガリーで、初めてのチャンピオンを決めました。": [
+    "Mansell won nine races in it, the first driver to win nine in one F1 season. He clinched his first title at round 11 in Hungary with five races to spare.",
+    "Mansell venceu nove corridas com ele, o primeiro piloto a vencer nove em uma temporada da F1. Garantiu seu primeiro título na 11ª etapa, na Hungria, com cinco corridas de antecedência.",
+    "Mansell ganó nueve carreras con él, el primer piloto en lograr nueve en una temporada de F1. Aseguró su primer título en la 11.ª cita, en Hungría, con cinco carreras de antelación.",
   ],
   "フェラーリに移ったプロストの赤い1番": [
     "Prost's red number 1 after his move to Ferrari",
@@ -243,11 +248,6 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Senna won six races in it. At Suzuka he collided with Prost at the chicane late in the race, rejoined and finished first, but was disqualified.",
     "Senna venceu seis corridas com ele. Em Suzuka, bateu com Prost na chicane no fim da prova, voltou à pista e chegou em primeiro, mas foi desclassificado.",
     "Senna ganó seis carreras con él. En Suzuka chocó con Prost en la chicane al final de la carrera, volvió a la pista y llegó primero, pero fue descalificado.",
-  ],
-  "プロストはこの車で4勝。鈴鹿のシケインでの接触でリタイアしましたが、セナの失格で3度目のチャンピオンが決まりました。": [
-    "Prost won four races in it. The collision at the Suzuka chicane ended his race, but Senna's disqualification gave him his third championship.",
-    "Prost venceu quatro corridas com ele. A batida na chicane de Suzuka acabou com sua prova, mas a desclassificação de Senna lhe deu o terceiro título.",
-    "Prost ganó cuatro carreras con él. El choque en la chicane de Suzuka acabó con su carrera, pero la descalificación de Senna le dio su tercer título.",
   ],
   "前の年のMP4/5を進化させた車。セナとベルガーが乗り、16戦6勝でコンストラクターズタイトルを守りました。": [
     "An evolution of the 1989 MP4/5. Driven by Senna and Berger, it won 6 of 16 races and kept the constructors' title at McLaren.",

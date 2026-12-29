@@ -2,12 +2,14 @@ import type { GarageCarInfo } from "./siteConfig";
 
 /**
  * ミュージアム（/museum）に展示する往年の名車。車を足すときは、public/cars/{id}/ に3Dのデータと
- * thumb.webp を置いて、ここに1つ書き足す（ページ・一覧・サイトマップは自動で増える）。
+ * thumb.webp・cutout.webp を置いて、ここに1つ書き足す（ページ・一覧・サイトマップは自動で増える）。
+ * ホールの絵（public/images/museum/）と src/data/museumHall.json も、共有フォルダ f1-museum の道具で作り直す。
  * 日本語の文を足したら、lib/i18n.ts に英語・ポルトガル語・スペイン語も足す。
  *
  * 数字の出どころ（2026-12-29 に確認）:
  * - MP4/5: Honda公式 global.honda/en/F1/machine/1989_McLarenHondaMP45/、勝敗の内訳は Wikipedia「McLaren MP4/5」
  * - MP4/5B: Honda公式 global.honda/en/F1/machine/1990_McLarenHondaMP45B/、勝利数は Wikipedia「McLaren MP4/5」
+ * - FW14B: ウィリアムズ公式 williamsf1.com「Nigel Mansell and the FW14B: An iconic duo」、排気量とタイトルは Wikipedia「Williams FW14」
  * - 641: ferrari.com/en-EN/formula1/f1-90、勝利数は Wikipedia「Ferrari 641」
  */
 export type Exhibit = {
@@ -34,32 +36,22 @@ const SENNA = { ja: "アイルトン・セナ", en: "Ayrton Senna" };
 const PROST = { ja: "アラン・プロスト", en: "Alain Prost" };
 const car = (id: string, name: string): GarageCarInfo => ({ name, dir: `/cars/${id}/`, cockpit: [0.6, 0.62, 0] });
 
-const MP45 = { year: 1989, team: MCLAREN, color: RED, engine: "Honda RA109E V10", displacement: "3490cc", wins: 10 };
-const MP45_STORY = "1989年は、ターボが禁止されて自然吸気エンジンだけになった最初の年。MP4/5は16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。";
-
 export const EXHIBITS: Exhibit[] = [
   {
-    ...MP45,
     id: "mp4-5-senna",
+    year: 1989,
+    team: MCLAREN,
     driver: SENNA,
     number: 1,
     car: car("mp4-5-senna", "MP4/5"),
+    color: RED,
     lead: "鈴鹿のシケインで、プロストと接触",
+    engine: "Honda RA109E V10",
+    displacement: "3490cc",
+    wins: 10,
     story: [
-      MP45_STORY,
+      "1989年は、ターボが禁止されて自然吸気エンジンだけになった最初の年。MP4/5は16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。",
       "セナはこの車で6勝。鈴鹿では終盤のシケインでプロストと接触し、コースに戻って1位でゴールしましたが、失格になりました。",
-    ],
-  },
-  {
-    ...MP45,
-    id: "mp4-5-prost",
-    driver: PROST,
-    number: 2,
-    car: car("mp4-5-prost", "MP4/5"),
-    lead: "同じチームのセナに勝ち、3度目の王者に",
-    story: [
-      MP45_STORY,
-      "プロストはこの車で4勝。鈴鹿のシケインでの接触でリタイアしましたが、セナの失格で3度目のチャンピオンが決まりました。",
     ],
   },
   {
@@ -96,7 +88,26 @@ export const EXHIBITS: Exhibit[] = [
       "フランスでの勝利は、フェラーリのF1通算100勝目。タイトルをセナと争いましたが、鈴鹿の1コーナーの接触で決着しました。",
     ],
   },
+  {
+    id: "fw14b-mansell",
+    year: 1992,
+    team: { ja: "ウィリアムズ・ルノー", en: "Williams Renault" },
+    driver: { ja: "ナイジェル・マンセル", en: "Nigel Mansell" },
+    number: 5,
+    car: car("fw14b-mansell", "FW14B"),
+    color: "#14357f",
+    lead: "マンセルを初めての王者にした車",
+    engine: "Renault V10",
+    displacement: "3493cc",
+    wins: 10,
+    story: [
+      "コンピューターで車の高さを保つ「アクティブサスペンション」を積んだ車。16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。",
+      "マンセルはこの車で9勝。1シーズンに9勝したのは、F1で初めてでした。5戦を残した第11戦ハンガリーで、初めてのチャンピオンを決めました。",
+    ],
+  },
 ];
 
 export const exhibitById = (id: string) => EXHIBITS.find((e) => e.id === id);
 export const exhibitThumb = (e: Exhibit) => `${e.car.dir}thumb.webp`;
+/** 3Dの最初の向きと同じ、背景のない写真。ページを開いた瞬間に大きく出す */
+export const exhibitCutout = (e: Exhibit) => `${e.car.dir}cutout.webp`;
