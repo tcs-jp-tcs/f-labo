@@ -5,7 +5,7 @@ import { Entry, Heading, MoreLink, Note, PageTitle, ZoneName } from "@/component
 import { WRAP } from "@/components/site/layoutClass";
 import { LeadNews, NewsRow } from "@/components/site/News";
 import { CalendarRows, LaunchRows, SeasonCountdown, SessionClock, SessionRows, UpNext } from "@/components/site/Season";
-import { Name, Place, T } from "@/components/site/Text";
+import { Keep, Name, Place, T } from "@/components/site/Text";
 import { TrackHero, TrackNote } from "@/components/site/Track";
 import { getAffiliateBanners } from "@/lib/affiliateBanners";
 import { altLinks } from "@/lib/altLinks";
@@ -122,8 +122,8 @@ export default async function HomePage() {
       {/* 動画（DB: embeds）と広告（DB: affiliate_banners）。差し替えは DB だけでできる。広告を出すかは siteConfig */}
       {embeds.length > 0 && (
         <div className={WRAP}>
-          <h2 className="px-4 pt-3 pb-2 text-xl font-black">
-            <T>動画でみるF1</T>
+          <h2 className="px-4 pt-3 pb-2 text-2xl font-extrabold">
+            <Keep className="num">FOLLOW F-LABO</Keep>
           </h2>
           <div className="flex flex-col gap-5 px-4 pb-5">
             <SnsLinks />

@@ -70,7 +70,6 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   "コース図で、全コースを見る": ["Track maps of every circuit", "Mapas de todos os circuitos", "Mapas de todos los circuitos"],
   "2026年の振り返り": ["2026 in review", "Retrospectiva 2026", "Resumen de 2026"],
   "最終戦、残り2周の逆転劇": ["A lead change with two laps left", "Virada a duas voltas do fim", "Remontada a dos vueltas del final"],
-  動画でみるF1: ["F1 in video", "F1 em vídeo", "F1 en vídeo"],
   今週末: ["This weekend", "Neste fim de semana", "Este fin de semana"],
   "2027年のF1を、自分の国の時間で": [
     "The 2027 F1 season, in your own time zone",
