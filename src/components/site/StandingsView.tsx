@@ -15,7 +15,7 @@ function Table({ rows, kind }: { rows: StandingRow[]; kind: "drivers" | "teams" 
         const first = i === 0;
         const name = kind === "teams" ? <TeamName en={r.name} /> : <DriverName raw={r.name} />;
         return (
-          <li key={r.name} className={`border-b border-line px-4 ${first ? "bg-ink py-4 text-white" : "bg-white py-2 text-ink"}`}>
+          <li key={r.name} className={`border-b border-line px-4 ${first ? "bg-weave py-4 text-white" : "bg-white py-2 text-ink"}`}>
             <div className="flex items-end justify-between gap-3">
               <span className="flex min-w-0 items-baseline gap-3">
                 <Keep className={`num w-7 shrink-0 font-extrabold ${first ? "text-[44px] leading-none" : "text-[21px]"}`}>{r.pos}</Keep>

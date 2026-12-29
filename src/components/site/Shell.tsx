@@ -24,7 +24,7 @@ export function Header() {
   const { items, isActive } = useNav();
   const t = useT();
   return (
-    <header className="sticky -top-14 z-50 bg-ink lg:top-0">
+    <header className="sticky -top-14 z-50 bg-weave lg:top-0">
       <div className="relative mx-auto max-w-[1240px] lg:flex lg:items-center lg:justify-between lg:gap-3.5 lg:px-6">
         <div className="flex h-14 items-center justify-between ps-3 pe-1.5 lg:h-[72px] lg:p-0">
           <SiteLink href="/" className="flex items-center gap-2.5">
@@ -92,7 +92,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 grid border-t border-[#2b2b2f] bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid border-t border-[#2b2b2f] bg-weave pb-[env(safe-area-inset-bottom)] lg:hidden"
       style={{ gridTemplateColumns: items.length === 5 ? "repeat(4,minmax(0,1fr)) minmax(0,1.5fr)" : `repeat(${items.length},minmax(0,1fr))` }}
     >
       {items.map((i) => (

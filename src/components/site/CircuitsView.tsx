@@ -16,7 +16,7 @@ export default async function CircuitsView() {
         <TrackTiles guides={guides.filter((g) => g.round)} />
         {old.length > 0 && (
           <>
-            <h2 className="bg-ink p-4 text-base font-black">
+            <h2 className="bg-weave p-4 text-base font-black">
               <T>2027年は開催がないコース</T>
             </h2>
             <TrackTiles guides={old} />

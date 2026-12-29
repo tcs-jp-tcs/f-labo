@@ -36,7 +36,7 @@ export default function ResultsBrowser({ gps }: { gps: ResultGp[] }) {
   return (
     <div className={`${WRAP} lg:grid lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-3 lg:pt-3 lg:pb-8`}>
       <div>
-        <div className="bg-ink p-4" id="result">
+        <div className="bg-weave p-4" id="result">
           <span className="text-sm font-bold text-fog">
             <Keep>{gp.year}</Keep> <RoundNo n={gp.round} />
           </span>
@@ -44,7 +44,7 @@ export default function ResultsBrowser({ gps }: { gps: ResultGp[] }) {
             <GpName name={gp.name} />
           </h2>
         </div>
-        <div className="flex flex-wrap gap-0.5 bg-ink pb-0.5">
+        <div className="flex flex-wrap gap-0.5 bg-weave pb-0.5">
           {gp.sessions.map((s) => (
             <button
               key={s.type}

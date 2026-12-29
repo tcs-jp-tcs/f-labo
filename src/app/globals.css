@@ -11,6 +11,9 @@
   --color-accent-yellow: #FFD700;
   --color-accent-green: #00FF88;
   --color-accent-blue: #00AAFF;
+  /* 黒い地に敷くカーボン柄。目の大きさは --weave-size（4目ぶん）で変える */
+  --weave: url("/images/carbon.svg");
+  --weave-size: 32px 32px;
 }
 
 @theme inline {
@@ -33,6 +36,13 @@
   --color-red-deep: #8c0400;
   --font-sans: var(--font-zen);
   --font-display: var(--font-zen);
+}
+
+/* 広い黒い面。小さな札やボタンは無地の bg-ink のまま */
+@utility bg-weave {
+  background-color: #0c0c0e;
+  background-image: var(--weave);
+  background-size: var(--weave-size);
 }
 
 /* 角はすべて四角 */
@@ -58,6 +68,8 @@ body {
 }
 
 body {
+  background-image: var(--weave);
+  background-size: var(--weave-size);
   overflow-x: clip;
   min-height: 100dvh;
   position: relative;

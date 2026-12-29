@@ -23,7 +23,7 @@ export default async function SchedulePage() {
         next && (
           <>
             <Heading title="放送予定" />
-            <div className="on-dark bg-ink p-3">
+            <div className="on-dark bg-weave p-3">
               <ScheduleList items={[{ ...next, status: "next" }]} variant="weekend" />
             </div>
           </>

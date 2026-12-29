@@ -187,7 +187,7 @@ export default function TeamGarage({ id }: { id: string }) {
           {car ? (
             <>
               <GarageCar car={car} color={team.color} />
-              <p className="flex flex-wrap items-baseline gap-x-2 bg-ink px-4 py-3 text-[15px] font-black text-white">
+              <p className="flex flex-wrap items-baseline gap-x-2 bg-weave px-4 py-3 text-[15px] font-black text-white">
                 <span>
                   <T>2027年のマシン</T>
                 </span>

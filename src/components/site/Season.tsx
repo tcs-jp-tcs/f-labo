@@ -44,7 +44,7 @@ export function CalendarRows({ rounds }: { rounds: Round[] }) {
 /** 開幕戦など、1戦の日時と残り日数 */
 export function RoundBanner({ round, label, size = "text-[62px]" }: { round: Round; label: string; size?: string }) {
   return (
-    <section className="flex items-end justify-between gap-2.5 bg-ink p-4 text-white">
+    <section className="flex items-end justify-between gap-2.5 bg-weave p-4 text-white">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-sm font-bold text-fog">
           <T>{label}</T>
@@ -72,7 +72,7 @@ export function UpNext({ initialNow }: { initialNow: number }) {
   const testAhead = PRESEASON_TEST.from + 86_400_000 > today;
   const opener = ROUNDS[0];
   return (
-    <section className="flex items-end justify-between gap-2.5 bg-ink px-4 pt-[18px] pb-5 text-white">
+    <section className="flex items-end justify-between gap-2.5 bg-weave px-4 pt-[18px] pb-5 text-white">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-sm font-bold text-fog">
           <T>次はこれ</T>
@@ -152,7 +152,7 @@ export function SeasonCountdown() {
           <DaysLeft ts={opener.fp1} size="text-[44px]" className="text-[15px] font-black" />
         </div>
       </div>
-      <p className="bg-ink px-4 pt-2.5 pb-3 text-sm font-bold text-fog">
+      <p className="bg-weave px-4 pt-2.5 pb-3 text-sm font-bold text-fog">
         <T>開幕戦の決勝</T>
         <span className="ms-3">
           <When ts={opener.race} />
@@ -238,7 +238,7 @@ export function SessionClock({ round }: { round: Round }) {
   const next = round.sessions.find((s) => s.ts > now);
   if (!next) {
     return (
-      <p className="bg-ink px-4 py-5 text-2xl font-black text-white">
+      <p className="bg-weave px-4 py-5 text-2xl font-black text-white">
         <T>いま走行中</T>
       </p>
     );
@@ -251,7 +251,7 @@ export function SessionClock({ round }: { round: Round }) {
     [sec % 60, "秒"],
   ];
   return (
-    <section className="bg-ink px-4 py-4 text-white">
+    <section className="bg-weave px-4 py-4 text-white">
       <p className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-bold">
         <span className="text-lg font-black">
           <T>{SESSION_LABEL[next.key]}</T>

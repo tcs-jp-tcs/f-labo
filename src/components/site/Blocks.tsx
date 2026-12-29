@@ -72,7 +72,7 @@ export function MoreLink({ href, label }: { href: string; label: string }) {
 /** 黒い地の入口 */
 export function Entry({ href, title, sub }: { href: string; title: string; sub?: string }) {
   return (
-    <SiteLink href={href} className="flex min-h-[76px] items-center justify-between gap-2.5 border-t border-[#3a3a3f] bg-ink py-2 ps-4 pe-3 hover:bg-panel">
+    <SiteLink href={href} className="flex min-h-[76px] items-center justify-between gap-2.5 border-t border-[#3a3a3f] bg-weave py-2 ps-4 pe-3 hover:bg-panel">
       <span className="flex flex-col gap-0.5">
         <span className="text-lg font-black">
           <T>{title}</T>
@@ -118,7 +118,7 @@ export function RaceTabs() {
     { href: "/circuits", label: "サーキット図鑑" },
   ];
   return (
-    <nav className="bg-ink">
+    <nav className="bg-weave">
       <div className={`${WRAP} flex gap-0.5 pt-0.5`}>
         {tabs.map((t) => {
           const on = pathname === siteHref(t.href, site);

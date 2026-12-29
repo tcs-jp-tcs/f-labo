@@ -29,7 +29,7 @@ export default function Footer() {
   const { site, lang } = useLang();
   const links = site === "en" ? LINKS : [...JA_ONLY_LINKS, ...LINKS];
   return (
-    <footer className="mt-3 border-t border-[#3a3a3f] bg-ink pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-0 lg:pb-0">
+    <footer className="mt-3 border-t border-[#3a3a3f] bg-weave pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-0 lg:pb-0">
       <div className="mx-auto max-w-[1240px] px-4 py-5 lg:px-6">
         <div className="lg:flex lg:justify-between lg:gap-6">
           <ul className="grid grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-6">

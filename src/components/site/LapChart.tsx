@@ -36,7 +36,7 @@ export default function LapChart() {
   }, [pick]);
 
   return (
-    <section className="bg-ink lg:grid lg:grid-cols-[1.6fr_1fr]">
+    <section className="bg-weave lg:grid lg:grid-cols-[1.6fr_1fr]">
       <div>
         <div className="px-4 pt-4 pb-2">
           <span className="text-sm font-bold text-fog">

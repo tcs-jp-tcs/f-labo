@@ -68,7 +68,7 @@ export default function CircuitView({ detail }: { detail: CircuitDetail }) {
         <div>
           {round ? (
             <>
-              <section className="flex items-end justify-between gap-3 bg-ink px-4 py-4">
+              <section className="flex items-end justify-between gap-3 bg-weave px-4 py-4">
                 <h2 className="text-[22px] leading-tight font-black">
                   <span className="text-sm font-bold text-fog">
                     <RoundNo n={round.round} />
@@ -86,7 +86,7 @@ export default function CircuitView({ detail }: { detail: CircuitDetail }) {
               <SessionRows round={round} />
             </>
           ) : (
-            <p className="bg-ink px-4 py-4 text-[17px] font-black">
+            <p className="bg-weave px-4 py-4 text-[17px] font-black">
               <T>2027年のカレンダーにはありません</T>
             </p>
           )}
