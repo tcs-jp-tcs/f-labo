@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getCircuitGuides } from "@/lib/circuitGuide";
+import { EXHIBITS } from "@/lib/museum";
 import { getArticleIds } from "@/lib/news";
 import { getActiveReviews } from "@/lib/reviews";
-import { SHOW_QUIZ, SITE_URL } from "@/lib/siteConfig";
+import { SHOW_MUSEUM, SHOW_QUIZ, SITE_URL } from "@/lib/siteConfig";
 import { TEAMS } from "@/lib/teams";
 
 export const revalidate = 3600;
@@ -30,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/standings", "weekly", 0.8),
     page("/garage", "weekly", 0.8),
     ...TEAMS.map((t) => page(`/garage/${t.id}`, "monthly", 0.7)),
+    ...(SHOW_MUSEUM ? [page("/museum", "monthly", 0.7), ...EXHIBITS.map((e) => page(`/museum/${e.id}`, "yearly", 0.7))] : []),
     page("/season/2026", "yearly", 0.6),
     page("/review", "weekly", 0.7),
     ...reviews.map((r) => page(`/review/${r.slug}`, "yearly", 0.6)),

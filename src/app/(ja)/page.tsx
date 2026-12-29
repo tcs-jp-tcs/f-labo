@@ -13,7 +13,7 @@ import { getCircuitGuides } from "@/lib/circuitGuide";
 import { getActiveEmbeds } from "@/lib/embeds";
 import { getActiveNews } from "@/lib/news";
 import { LAUNCHES, ROUNDS, nextRound, raceWeekRound } from "@/lib/season2027";
-import { GARAGE_NAME, SHOW_AFFILIATE_BANNERS } from "@/lib/siteConfig";
+import { GARAGE_NAME, SHOW_AFFILIATE_BANNERS, SHOW_MUSEUM } from "@/lib/siteConfig";
 
 // ニュースと日数を、いつも最新の状態で出す（静的化させない）
 export const revalidate = 0;
@@ -111,8 +111,9 @@ export default async function HomePage() {
         </div>
       )}
 
-      <div className={`${WRAP} lg:grid lg:grid-cols-3 lg:gap-3`}>
+      <div className={`${WRAP} lg:grid ${SHOW_MUSEUM ? "lg:grid-cols-4" : "lg:grid-cols-3"} lg:gap-3`}>
         <Entry href="/garage" title={GARAGE_NAME.ja} sub="チームとドライバーを覗く" />
+        {SHOW_MUSEUM && <Entry href="/museum" title="ミュージアム" sub="往年の名車を3Dで回して見る" />}
         <Entry href="/circuits" title="サーキット図鑑" sub="コース図で、全コースを見る" />
         <Entry href="/season/2026" title="2026年の振り返り" sub="最終戦、残り2周の逆転劇" />
       </div>

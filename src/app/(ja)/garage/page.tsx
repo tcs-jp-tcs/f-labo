@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { PageTitle } from "@/components/site/Blocks";
+import { MoreLink, PageTitle } from "@/components/site/Blocks";
 import { WRAP } from "@/components/site/layoutClass";
 import GarageDoors from "@/components/site/GarageDoors";
 import { T } from "@/components/site/Text";
-import { GARAGE_NAME } from "@/lib/siteConfig";
+import { GARAGE_NAME, SHOW_MUSEUM } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: `${GARAGE_NAME.ja} F1全11チームとドライバー`,
@@ -22,6 +22,7 @@ export default function GaragePage() {
           <T>2027年のマシンは、発表のあと順番に登場。</T>
         </p>
         <GarageDoors />
+        {SHOW_MUSEUM && <MoreLink href="/museum" label="往年の名車はミュージアムへ" />}
       </div>
     </>
   );

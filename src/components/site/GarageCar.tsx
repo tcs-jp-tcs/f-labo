@@ -12,9 +12,23 @@ const VIEWS = ["ななめ前", "横", "後ろ", "真上", "運転席"];
  * シャッターの開いたガレージ。中の3Dマシンを指で回せる。
  * 3Dの仕組みとデータ（約5MB）は、このページを開いたときだけ読み込む。読み込みが終わるまでシャッターは閉まっている。
  */
-export default function GarageCar({ car, color }: { car: GarageCarInfo; color: string }) {
+export default function GarageCar({
+  car,
+  color,
+  caption = "2026年のマシン",
+  loadingText = "ガレージを開けています",
+  note = "なぞると回ります。Fラボの手作り3Dで、フェラーリやF1の公式のものではありません。",
+}: {
+  car: GarageCarInfo;
+  color: string;
+  /** 車の名前の上に出す1行 */
+  caption?: string;
+  loadingText?: string;
+  note?: string;
+}) {
   const t = useT();
   const label = `${car.name} 3D`;
+  const { dir, cockpit } = car;
   const stage = useRef<HTMLDivElement>(null);
   const viewer = useRef<CarViewer | null>(null);
   const [status, setStatus] = useState<"loading" | "open" | "failed">("loading");
@@ -32,8 +46,9 @@ export default function GarageCar({ car, color }: { car: GarageCarInfo; color: s
         createCarViewer(
           {
             stage: el,
-            dir: car.dir,
+            dir,
             label,
+            cockpit,
             onProgress: setProgress,
             onState: (v, spin) => {
               setView(v);
@@ -59,7 +74,7 @@ export default function GarageCar({ car, color }: { car: GarageCarInfo; color: s
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [car.dir, label]);
+  }, [dir, label, cockpit]);
 
   // 画面いっぱいの間は、後ろのページを動かさない。Esc でも閉じる
   useEffect(() => {
@@ -82,7 +97,7 @@ export default function GarageCar({ car, color }: { car: GarageCarInfo; color: s
         <div ref={stage} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
         <p className="pointer-events-none absolute start-3 top-2.5 leading-tight font-black">
           <span className="block text-[13px]">
-            <T>2026年のマシン</T>
+            <T>{caption}</T>
           </span>
           <Keep className="num text-[30px] leading-none font-extrabold">{car.name}</Keep>
         </p>
@@ -105,7 +120,7 @@ export default function GarageCar({ car, color }: { car: GarageCarInfo; color: s
           style={{ backgroundColor: color }}
         >
           <div role="status" className="flex flex-col gap-2 bg-ink px-5 py-3.5 text-center text-[15px] font-black text-white">
-            <T>{status === "failed" ? "この端末では3Dを表示できませんでした" : "ガレージを開けています"}</T>
+            <T>{status === "failed" ? "この端末では3Dを表示できませんでした" : loadingText}</T>
             {status === "loading" && (
               <span className="block h-1.5 w-full bg-[#3a3a3f]">
                 <span className="block h-full bg-white transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
@@ -126,7 +141,7 @@ export default function GarageCar({ car, color }: { car: GarageCarInfo; color: s
       </div>
       {!full && (
         <p className="px-4 py-2.5 text-[13px] leading-relaxed text-mute">
-          <T>なぞると回ります。Fラボの手作り3Dで、フェラーリやF1の公式のものではありません。</T>
+          <T>{note}</T>
         </p>
       )}
     </div>

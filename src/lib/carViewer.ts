@@ -23,6 +23,9 @@ const VIEWS: { dir: Vec; at?: Vec; dist?: number }[] = [
   { dir: [1, 0.62, 0.42], at: [-0.05, 0.68, 0], dist: 3 }, // 運転席
 ];
 
+/** 外板の材質の名前。body は2026年のマシン、残りは往年の名車 */
+const SKIN = new Set(["body", "tub", "cover", "pod"]);
+
 type Pose = { target: THREE.Vector3; ball: THREE.Spherical };
 
 export type CarViewer = {
@@ -39,6 +42,8 @@ type Options = {
   /** car.json と画像の置き場所（末尾に / を付ける） */
   dir: string;
   label: string;
+  /** 「運転席」で見る所。車ごとに運転席の前後の位置が違う */
+  cockpit?: Vec;
   onProgress: (ratio: number) => void;
   /** 選ばれている角度（-1 はなし）と、自動で回っているか */
   onState: (view: number, spinning: boolean) => void;
@@ -182,6 +187,7 @@ function disposeAll(root: THREE.Object3D) {
 
 /** マシンを読み込んで stage に出す。signal が中断されたら null */
 export async function createCarViewer(o: Options, signal: AbortSignal): Promise<CarViewer | null> {
+  const views = VIEWS.map((v) => (v.at && o.cockpit ? { ...v, at: o.cockpit } : v));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = new THREE.Box3();
   const scene = new THREE.Scene();
@@ -276,7 +282,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
 
   const go = (i: number, instant = false) => {
     current = i;
-    const to = poseOf(VIEWS[i]);
+    const to = poseOf(views[i]);
     if (instant || calm) {
       move = null;
       place(to);
@@ -331,7 +337,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
     back.resize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    controls.maxDistance = Math.max(...VIEWS.map((v) => poseOf(v).ball.radius)) * 1.3;
+    controls.maxDistance = Math.max(...views.map((v) => poseOf(v).ball.radius)) * 1.3;
     // 自分で回した向きは残し、入りきらないときだけ離す
     if (current >= 0 && !controls.autoRotate) go(current, true);
     else {
@@ -393,7 +399,7 @@ export async function createCarViewer(o: Options, signal: AbortSignal): Promise<
         m.envMap = scene.environment;
         m.envMapIntensity = 0.1;
       }
-      if (m.name === "body") {
+      if (SKIN.has(m.name.replace(/\.\d+$/, ""))) {
         // 内側の黒い部品が、外板からわずかに透けて点に見えるのを防ぐ
         m.polygonOffset = true;
         m.polygonOffsetFactor = 0;

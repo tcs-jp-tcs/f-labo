@@ -143,6 +143,132 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Em breve: número de curvas e notas da pista.",
     "Pronto: número de curvas y notas del circuito.",
   ],
+  // ミュージアム
+  "ミュージアム": [
+    "Museum",
+    "Museu",
+    "Museo",
+  ],
+  "往年の名車を3Dで回して見る": [
+    "Spin classic F1 cars in 3D",
+    "Gire carros clássicos de F1 em 3D",
+    "Gira coches clásicos de F1 en 3D",
+  ],
+  "往年の名車はミュージアムへ": [
+    "Classic cars: visit the museum",
+    "Carros clássicos: visite o museu",
+    "Coches clásicos: visita el museo",
+  ],
+  "往年の名車を3Dで": [
+    "Classic cars in 3D",
+    "Clássicos em 3D",
+    "Clásicos en 3D",
+  ],
+  "往年の名車": [
+    "Classic car",
+    "Carro clássico",
+    "Coche clásico",
+  ],
+  "最初の展示は、セナ対プロスト。": [
+    "First exhibition: Senna vs Prost.",
+    "Primeira exposição: Senna x Prost.",
+    "Primera exposición: Senna contra Prost.",
+  ],
+  "車を押すと、好きな角度から見られます。": [
+    "Tap a car to see it from any angle.",
+    "Toque em um carro para vê-lo de qualquer ângulo.",
+    "Toca un coche para verlo desde cualquier ángulo.",
+  ],
+  "展示室を開けています": [
+    "Opening the exhibit",
+    "Abrindo a exposição",
+    "Abriendo la sala",
+  ],
+  "なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。たばこの広告は入れていません。": [
+    "Drag to rotate. Hand-made 3D by F-LABO, not an official team or F1 product. Tobacco advertising is left out.",
+    "Arraste para girar. 3D feito à mão pela F-LABO, não é um produto oficial das equipes nem da F1. Sem publicidade de cigarro.",
+    "Arrastra para girar. 3D hecho a mano por F-LABO; no es un producto oficial de los equipos ni de la F1. Sin publicidad de tabaco.",
+  ],
+  "この車のこと": [
+    "About this car",
+    "Sobre este carro",
+    "Sobre este coche",
+  ],
+  "カーナンバー": [
+    "Car number",
+    "Número",
+    "Número",
+  ],
+  "エンジン": [
+    "Engine",
+    "Motor",
+    "Motor",
+  ],
+  "排気量": [
+    "Displacement",
+    "Cilindrada",
+    "Cilindrada",
+  ],
+  "この車の優勝": [
+    "Wins with this car",
+    "Vitórias deste carro",
+    "Victorias de este coche",
+  ],
+  "鈴鹿のシケインで、プロストと接触": [
+    "Collided with Prost at the Suzuka chicane",
+    "Bateu com Prost na chicane de Suzuka",
+    "Chocó con Prost en la chicane de Suzuka",
+  ],
+  "同じチームのセナに勝ち、3度目の王者に": [
+    "Beat team-mate Senna to a third title",
+    "Venceu o companheiro Senna e foi tricampeão",
+    "Venció a su compañero Senna y logró su tercer título",
+  ],
+  "セナが2度目の王者になった車": [
+    "The car of Senna's second title",
+    "O carro do segundo título de Senna",
+    "El coche del segundo título de Senna",
+  ],
+  "フェラーリに移ったプロストの赤い1番": [
+    "Prost's red number 1 after his move to Ferrari",
+    "O número 1 vermelho de Prost na Ferrari",
+    "El número 1 rojo de Prost en Ferrari",
+  ],
+  "1989年は、ターボが禁止されて自然吸気エンジンだけになった最初の年。MP4/5は16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。": [
+    "1989 was the first season after turbo engines were banned. The MP4/5 won 10 of 16 races and took both the drivers' and constructors' titles.",
+    "1989 foi a primeira temporada depois da proibição dos motores turbo. O MP4/5 venceu 10 das 16 corridas e conquistou os títulos de pilotos e de construtores.",
+    "1989 fue la primera temporada tras la prohibición de los motores turbo. El MP4/5 ganó 10 de las 16 carreras y logró los títulos de pilotos y de constructores.",
+  ],
+  "セナはこの車で6勝。鈴鹿では終盤のシケインでプロストと接触し、コースに戻って1位でゴールしましたが、失格になりました。": [
+    "Senna won six races in it. At Suzuka he collided with Prost at the chicane late in the race, rejoined and finished first, but was disqualified.",
+    "Senna venceu seis corridas com ele. Em Suzuka, bateu com Prost na chicane no fim da prova, voltou à pista e chegou em primeiro, mas foi desclassificado.",
+    "Senna ganó seis carreras con él. En Suzuka chocó con Prost en la chicane al final de la carrera, volvió a la pista y llegó primero, pero fue descalificado.",
+  ],
+  "プロストはこの車で4勝。鈴鹿のシケインでの接触でリタイアしましたが、セナの失格で3度目のチャンピオンが決まりました。": [
+    "Prost won four races in it. The collision at the Suzuka chicane ended his race, but Senna's disqualification gave him his third championship.",
+    "Prost venceu quatro corridas com ele. A batida na chicane de Suzuka acabou com sua prova, mas a desclassificação de Senna lhe deu o terceiro título.",
+    "Prost ganó cuatro carreras con él. El choque en la chicane de Suzuka acabó con su carrera, pero la descalificación de Senna le dio su tercer título.",
+  ],
+  "前の年のMP4/5を進化させた車。セナとベルガーが乗り、16戦6勝でコンストラクターズタイトルを守りました。": [
+    "An evolution of the 1989 MP4/5. Driven by Senna and Berger, it won 6 of 16 races and kept the constructors' title at McLaren.",
+    "Uma evolução do MP4/5 de 1989. Com Senna e Berger, venceu 6 das 16 corridas e manteve o título de construtores na McLaren.",
+    "Una evolución del MP4/5 de 1989. Con Senna y Berger, ganó 6 de las 16 carreras y McLaren conservó el título de constructores.",
+  ],
+  "鈴鹿ではスタート直後の1コーナーでプロストと接触し、2台ともリタイア。セナの2度目のチャンピオンが決まりました。セナは1年後、わざとぶつけたことを認めています。": [
+    "At Suzuka, Senna and Prost collided at the first corner just after the start and both retired, which gave Senna his second title. A year later Senna admitted it was intentional.",
+    "Em Suzuka, Senna e Prost bateram na primeira curva logo após a largada e os dois abandonaram, o que deu a Senna o segundo título. Um ano depois, Senna admitiu que foi de propósito.",
+    "En Suzuka, Senna y Prost chocaron en la primera curva justo tras la salida y ambos abandonaron, lo que dio a Senna su segundo título. Un año después, Senna admitió que fue intencionado.",
+  ],
+  "フェラーリに移ったプロストが、チャンピオンの1番をつけて走った車。F1-90とも呼ばれます。プロストが5勝、マンセルが1勝しました。": [
+    "Prost moved to Ferrari and raced it with the champion's number 1. Also called the F1-90. Prost won five races and Mansell one.",
+    "Prost foi para a Ferrari e correu com o número 1 de campeão. Também chamado de F1-90. Prost venceu cinco corridas e Mansell, uma.",
+    "Prost fichó por Ferrari y corrió con el número 1 de campeón. También llamado F1-90. Prost ganó cinco carreras y Mansell, una.",
+  ],
+  "フランスでの勝利は、フェラーリのF1通算100勝目。タイトルをセナと争いましたが、鈴鹿の1コーナーの接触で決着しました。": [
+    "The win in France was Ferrari's 100th in F1. Prost fought Senna for the title until the first-corner collision at Suzuka settled it.",
+    "A vitória na França foi a 100ª da Ferrari na F1. Prost disputou o título com Senna até a batida na primeira curva de Suzuka.",
+    "La victoria en Francia fue la número 100 de Ferrari en la F1. Prost peleó el título con Senna hasta el choque en la primera curva de Suzuka.",
+  ],
   // ピットガレージ
   "11チーム": ["11 teams", "11 equipes", "11 equipos"],
   "チームとドライバーは、いま覗けます。": [

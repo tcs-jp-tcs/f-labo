@@ -48,10 +48,18 @@ export const SHOW_QUIZ: boolean = false;
  * シャッターを開けて手作り3Dを置くガレージ（チームID → マシン）。2026-12-28 にフェラーリだけ「仮に」開けた。
  * 本番に出すかは未定。行を消す（または先頭に // を付ける）と、そのチームはシャッターに戻る。
  */
-export type GarageCarInfo = { name: string; dir: string };
+export type GarageCarInfo = {
+  name: string;
+  dir: string;
+  /** 「運転席」ボタンで見る所（x=前, y=上, z=右）。書かなければ SF-26 の位置 */
+  cockpit?: [number, number, number];
+};
 export const GARAGE_CARS: Record<string, GarageCarInfo | undefined> = {
   ferrari: { name: "SF-26", dir: "/cars/sf-26/" },
 };
+
+/** 往年の名車を3Dで見る「ミュージアム」（/museum）。false にすると入口もページも出ない。車は lib/museum.ts */
+export const SHOW_MUSEUM: boolean = true;
 
 export type NavIcon = "home" | "news" | "race" | "rank" | "garage" | "circuit";
 export type NavItem = {
