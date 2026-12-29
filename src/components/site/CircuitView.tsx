@@ -1,17 +1,18 @@
 "use client";
 
 import { useLang } from "@/components/LangProvider";
-import type { CircuitDetail } from "@/lib/circuitGuide";
+import type { CircuitDetail, CircuitReview } from "@/lib/circuitGuide";
 import { ROUNDS } from "@/lib/season2027";
 import { teamByEn } from "@/lib/teams";
 import { Heading, MoreLink, PageTitle, RoundNo, ZoneName } from "./Blocks";
+import { Arrow } from "./Icons";
 import { WRAP } from "./layoutClass";
 import { SessionRows } from "./Season";
-import { DaysLeft, DriverName, Keep, Name, Place, T, TeamName, When } from "./Text";
+import { DaysLeft, DriverName, Keep, Name, Place, SiteLink, T, TeamName, When } from "./Text";
 import { DetailedMap, TrackHero, TrackNote } from "./Track";
 
 /** 1コースのページ（/circuits/[slug] と /en/circuits/[slug] で共通） */
-export default function CircuitView({ detail }: { detail: CircuitDetail }) {
+export default function CircuitView({ detail, review }: { detail: CircuitDetail; review?: CircuitReview }) {
   const { lang } = useLang();
   const { guide, data: c } = detail;
   const round = ROUNDS.find((r) => r.round === guide.round);
@@ -63,6 +64,22 @@ export default function CircuitView({ detail }: { detail: CircuitDetail }) {
                 </Keep>
               </div>
             ))}
+            {review && (
+              <SiteLink
+                href={`/review/${review.slug}`}
+                className={`col-span-2 flex min-h-[76px] items-center justify-between gap-3 bg-white py-3 ps-4 pe-3 text-ink hover:bg-[#ededf0] ${shown.length % 4 === 2 ? "" : "lg:col-span-4"}`}
+              >
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-lg leading-tight font-black">
+                    <T>2026年のレースレビュー</T>
+                  </span>
+                  <span className="line-clamp-2 text-[13px] leading-snug text-mute">
+                    {review.movedToSepang ? <T>2026年のバーレーンGPは、マレーシアのセパンで開催</T> : review.subtitle}
+                  </span>
+                </span>
+                <Arrow />
+              </SiteLink>
+            )}
           </div>
         </div>
         <div>

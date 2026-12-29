@@ -18,7 +18,7 @@ export default function Season2026Page() {
         <div className="lg:grid lg:grid-cols-3 lg:gap-3 lg:pt-3">
           <MoreLink href="/standings" label="2026年の順位を見る" />
           <MoreLink href="/results" label="2026年の全レース結果を見る" />
-          <MoreLink href="/review" label="レースレビュー" />
+          <MoreLink href="/review?year=2026" label="レースレビュー" />
         </div>
       </div>
     </>

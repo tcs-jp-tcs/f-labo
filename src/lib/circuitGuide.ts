@@ -2,6 +2,7 @@ import { cache } from "react";
 import base from "@/data/circuits2027.json";
 import { animatedMapExists, getCircuitBySlug, getCircuits } from "@/lib/circuits";
 import type { Circuit } from "@/lib/data";
+import { getActiveReviews } from "@/lib/reviews";
 import { ROUNDS } from "@/lib/season2027";
 
 /**
@@ -97,6 +98,53 @@ export const getCircuitDetail = cache(async (slug: string): Promise<CircuitDetai
     mapKey: animatedMapExists(row?.mapEmbedKey) ? row?.mapEmbedKey : undefined,
   };
 });
+
+/**
+ * 2026年にそのコースで行われたレースの番号（2026年の日程。schedules テーブルで 2026-12-29 確認）。
+ * バーレーンGPはマレーシアのセパンで行われたので、サヒールとセパンの両方から同じ記事に行ける。
+ * 2026年に開催の無かったコース（ジェッダ・ポルティマオ・イスタンブール）は入れない＝ボタンも出ない。
+ */
+const ROUND_2026: Record<string, number> = {
+  "albert-park": 1,
+  shanghai: 2,
+  suzuka: 3,
+  miami: 4,
+  montreal: 5,
+  monaco: 6,
+  "barcelona-catalunya": 7,
+  "red-bull-ring": 8,
+  silverstone: 9,
+  "spa-francorchamps": 10,
+  hungaroring: 11,
+  zandvoort: 12,
+  monza: 13,
+  madring: 14,
+  baku: 15,
+  bahrain: 16,
+  sepang: 16,
+  singapore: 17,
+  cota: 18,
+  mexico: 19,
+  interlagos: 20,
+  "las-vegas": 21,
+  lusail: 22,
+  "yas-marina": 23,
+};
+
+export type CircuitReview = {
+  slug: string;
+  subtitle: string;
+  /** 記事のレースが、このコースではなく別の場所で行われた */
+  movedToSepang: boolean;
+};
+
+/** そのコースの2026年のレースレビュー。記事がまだ無ければ undefined（載せると自動で出る） */
+export async function getCircuitReview(slug: string): Promise<CircuitReview | undefined> {
+  const round = ROUND_2026[slug];
+  if (!round) return undefined;
+  const r = (await getActiveReviews()).find((v) => v.category === "F1" && v.round === round && v.date.includes("2026"));
+  return r && { slug: r.slug, subtitle: r.subtitle, movedToSepang: slug === "bahrain" };
+}
 
 export const circuitSlugs = () => BASE.map((b) => b.slug);
 

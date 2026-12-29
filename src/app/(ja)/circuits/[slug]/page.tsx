@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CircuitView from "@/components/site/CircuitView";
 import { altLinks } from "@/lib/altLinks";
-import { getCircuitDetail } from "@/lib/circuitGuide";
+import { getCircuitDetail, getCircuitReview } from "@/lib/circuitGuide";
 
 // 図鑑はSupabaseの最新状態を常に反映（静的化させない）
 export const revalidate = 0;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CircuitDetailPage({ params }: Props) {
   const { slug } = await params;
-  const detail = await getCircuitDetail(slug);
+  const [detail, review] = await Promise.all([getCircuitDetail(slug), getCircuitReview(slug)]);
   if (!detail) notFound();
-  return <CircuitView detail={detail} />;
+  return <CircuitView detail={detail} review={review} />;
 }

@@ -41,7 +41,7 @@ export default async function ReviewDetailPage({
   return (
     <Section>
       <nav className="mb-6 text-[0.7rem] font-display tracking-[0.18em] text-flabo-grey">
-        <Link href="/review" className="hover:text-flabo-red transition-colors">
+        <Link href={`/review?year=${review.date.slice(0, 4)}`} className="hover:text-flabo-red transition-colors">
           ← レースレビュー一覧
         </Link>
       </nav>
@@ -76,7 +76,7 @@ export default async function ReviewDetailPage({
 
         <div className="mt-12 pt-6 border-t border-white/10">
           <Link
-            href="/review"
+            href={`/review?year=${review.date.slice(0, 4)}`}
             className="font-display tracking-[0.18em] text-[0.75rem] text-flabo-grey hover:text-flabo-red transition-colors"
           >
             ← レースレビュー一覧へ戻る

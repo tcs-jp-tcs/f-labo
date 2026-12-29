@@ -214,6 +214,23 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   過去のニュースを見る: ["News archive", "Arquivo de notícias", "Archivo de noticias"],
   ニュース一覧: ["All news", "Todas as notícias", "Todas las noticias"],
   // メニュー・フッター
+  "2026年のレースレビュー": ["2026 race review", "Análise da corrida de 2026", "Análisis de la carrera de 2026"],
+  "2026年のバーレーンGPは、マレーシアのセパンで開催": [
+    "The 2026 Bahrain GP was held at Sepang, Malaysia",
+    "O GP do Bahrein de 2026 foi em Sepang, na Malásia",
+    "El GP de Baréin de 2026 se corrió en Sepang, Malasia",
+  ],
+  "年を押すと、その年のレースレビューが開きます。": [
+    "Tap a year to open its race reviews.",
+    "Toque em um ano para abrir as análises.",
+    "Toca un año para abrir sus análisis.",
+  ],
+  開幕戦のあとに載せます: ["After the opening race", "Após a primeira corrida", "Tras la primera carrera"],
+  "まだレビューはありません。開幕戦のあとに載せます。": [
+    "No reviews yet. They start after the opening race.",
+    "Ainda não há análises. Elas começam após a primeira corrida.",
+    "Aún no hay análisis. Empezarán tras la primera carrera.",
+  ],
   レビュー: ["Reviews", "Análises", "Análisis"],
   レースレビュー: ["Race reviews", "Análises das corridas", "Análisis de carreras"],
   "1戦ずつ振り返る": ["Every race, one by one", "Corrida por corrida", "Carrera por carrera"],
