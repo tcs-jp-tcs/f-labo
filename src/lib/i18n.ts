@@ -214,6 +214,7 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   過去のニュースを見る: ["News archive", "Arquivo de notícias", "Archivo de noticias"],
   ニュース一覧: ["All news", "Todas as notícias", "Todas las noticias"],
   // メニュー・フッター
+  レビュー: ["Reviews", "Análises", "Análisis"],
   レースレビュー: ["Race reviews", "Análises das corridas", "Análisis de carreras"],
   "1戦ずつ振り返る": ["Every race, one by one", "Corrida por corrida", "Carrera por carrera"],
   Fラボ検定: ["F-LABO quiz", "Quiz F-LABO", "Quiz F-LABO"],

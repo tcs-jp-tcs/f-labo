@@ -63,7 +63,7 @@ export type NavItem = {
 export const NAV_MAIN: NavItem[] = [
   { href: "/", label: "ホーム", icon: "home" },
   { href: "/news", label: "ニュース", icon: "news" },
-  { href: "/schedule", label: "レース", icon: "race", match: ["/results", "/circuits"] },
+  { href: "/schedule", label: "レース", icon: "race", match: ["/results", "/review", "/circuits"] },
   { href: "/standings", label: "順位", icon: "rank" },
   { href: "/garage", label: GARAGE_NAME.ja, icon: "garage" },
 ];

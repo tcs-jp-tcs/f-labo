@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Section from "@/components/Section";
-import SectionHeader from "@/components/SectionHeader";
-import ReviewBrowser from "@/components/ReviewBrowser";
+import ReviewCard from "@/components/ReviewCard";
+import { PageTitle, RaceTabs } from "@/components/site/Blocks";
 import { getActiveReviews } from "@/lib/reviews";
 
 // レビューはSupabaseの最新状態を常に反映（静的化させない）
@@ -14,15 +14,20 @@ export const metadata: Metadata = {
 };
 
 export default async function ReviewPage() {
-  const items = await getActiveReviews();
+  const items = (await getActiveReviews()).filter((r) => r.category === "F1");
 
   return (
-    <Section>
-      <SectionHeader title="レースレビュー" />
-      <p className="text-flabo-grey text-sm mb-6">
-        Fラボ独自の視点でまとめるレース後の振り返り記事。
-      </p>
-      <ReviewBrowser items={items} />
-    </Section>
+    <>
+      <PageTitle title="レース" />
+      <RaceTabs />
+      <Section>
+        <p className="mb-5 text-sm text-flabo-grey">Fラボ独自の視点でまとめるレース後の振り返り記事。</p>
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((r) => (
+            <ReviewCard key={r.slug} item={r} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

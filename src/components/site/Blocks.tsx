@@ -108,13 +108,18 @@ export function RoundNo({ n }: { n: number }) {
   return <Keep>{roundLabel(lang, n)}</Keep>;
 }
 
-/** レースの3つの画面（カレンダー・結果・図鑑）を行き来するボタン */
+/** レースの画面（カレンダー・結果・レビュー・図鑑）を行き来するボタン */
 export function RaceTabs() {
   const pathname = usePathname();
   const { site } = useLang();
   const tabs = [
     { href: "/schedule", label: "カレンダー" },
-    ...(site === "ja" ? [{ href: "/results", label: "結果" }] : []),
+    ...(site === "ja"
+      ? [
+          { href: "/results", label: "結果" },
+          { href: "/review", label: "レビュー" },
+        ]
+      : []),
     { href: "/circuits", label: "サーキット図鑑" },
   ];
   return (
@@ -127,7 +132,7 @@ export function RaceTabs() {
               key={t.href}
               href={t.href}
               aria-current={on ? "page" : undefined}
-              className={`flex min-h-12 flex-1 items-center justify-center px-1.5 py-1 text-center text-[15px] leading-tight font-black lg:flex-none lg:px-8 ${on ? "bg-white text-ink" : "bg-panel text-white hover:bg-[#3a3a40]"}`}
+              className={`flex min-h-12 flex-auto items-center justify-center px-1.5 py-1 text-center text-[15px] leading-tight font-black lg:flex-none lg:px-8 ${on ? "bg-white text-ink" : "bg-panel text-white hover:bg-[#3a3a40]"}`}
             >
               <T>{t.label}</T>
             </SiteLink>
