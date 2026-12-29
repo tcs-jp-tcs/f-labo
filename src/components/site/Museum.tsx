@@ -45,7 +45,7 @@ function Hall({ src, view, wide, className }: { src: string; view: HallView; wid
         const box = { left: `${x0}%`, top: `${y0}%`, width: `${x1 - x0}%`, height: `${y1 - y0}%` };
         const toLeft = left > 100 - right; // 台の空いている側に名札を置く
         const tag: React.CSSProperties = wide
-          ? { left: `${left * 0.6 + right * 0.4}%`, top: `${bottom + 0.8}%`, transform: "translateX(-50%)", textAlign: "center" }
+          ? { left: `${left + (right - left) * (i ? 0.5 : 0.4)}%`, top: `${bottom + 0.8}%`, transform: "translateX(-50%)", textAlign: "center" }
           : {
               top: `${y0 + (bottom - y0) * (i === EXHIBITS.length - 1 ? 0.42 : 0.21)}%`, // 次の車の羽根にかからない高さ
               ...(toLeft ? { right: `${100 - left + 0.5}%`, textAlign: "right" } : { left: `${right + 0.5}%`, textAlign: "left" }),
