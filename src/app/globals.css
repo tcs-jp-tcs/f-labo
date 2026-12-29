@@ -11,9 +11,9 @@
   --color-accent-yellow: #FFD700;
   --color-accent-green: #00FF88;
   --color-accent-blue: #00AAFF;
-  /* 黒い地に敷くカーボン柄。目の大きさは --weave-size（4目ぶん）で変える */
+  /* 黒い地に敷くカーボン柄。格子の大きさは --weave-size（2目ぶん）で変える */
   --weave: url("/images/carbon.svg");
-  --weave-size: 32px 32px;
+  --weave-size: 28px 28px;
 }
 
 @theme inline {
