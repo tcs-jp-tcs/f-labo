@@ -8,7 +8,7 @@ import { Heading, MoreLink, PageTitle, RoundNo, ZoneName } from "./Blocks";
 import { Arrow } from "./Icons";
 import { WRAP } from "./layoutClass";
 import { SessionRows } from "./Season";
-import { DaysLeft, DriverName, Keep, Name, Place, SiteLink, T, TeamName, When } from "./Text";
+import { DaysToStart, DriverName, Keep, Name, Place, SiteLink, T, TeamName, When } from "./Text";
 import { DetailedMap, TrackHero, TrackNote } from "./Track";
 
 /** 1コースのページ（/circuits/[slug] と /en/circuits/[slug] で共通） */
@@ -97,7 +97,7 @@ export default function CircuitView({ detail, review }: { detail: CircuitDetail;
                     <T>決勝</T> <When ts={round.race} />
                   </span>
                 </h2>
-                <DaysLeft ts={round.fp1} size="text-[44px]" className="shrink-0 text-[15px] font-black" />
+                <DaysToStart round={round} size="text-[44px]" className="text-[15px] font-black" />
               </section>
               <Heading title="週末の予定" right={<ZoneName />} />
               <SessionRows round={round} />

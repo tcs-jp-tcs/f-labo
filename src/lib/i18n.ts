@@ -49,6 +49,8 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   今日: ["Today", "Hoje", "Hoy"],
   "バーレーン 開幕前テスト": ["Bahrain pre-season test", "Teste de pré-temporada, Bahrein", "Test de pretemporada, Baréin"],
   "開幕 金曜フリー走行1": ["Season opener: Friday FP1", "Abertura: TL1 na sexta", "Inicio: Libres 1 el viernes"],
+  開幕まで: ["Season starts", "Abertura", "Inicio"],
+  フリー走行1まで: ["First practice", "Treino livre 1", "Libres 1"],
   開幕戦の決勝: ["Opening race", "Primeira corrida", "Primera carrera"],
   "2027年カレンダー": ["2027 calendar", "Calendário 2027", "Calendario 2027"],
   "全24戦のカレンダーを見る": ["See all 24 races", "Ver as 24 corridas", "Ver las 24 carreras"],

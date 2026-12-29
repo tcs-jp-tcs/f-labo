@@ -6,7 +6,7 @@ import { LAUNCHES, PRESEASON_TEST, ROUNDS, SESSION_LABEL, type Round } from "@/l
 import { teamById } from "@/lib/teams";
 import { TeamMark } from "./Blocks";
 import { Arrow } from "./Icons";
-import { DaysLeft, Keep, LocalDay, Name, Place, SiteLink, T, When } from "./Text";
+import { DaysLeft, DaysToStart, Keep, LocalDay, Name, Place, SiteLink, T, When } from "./Text";
 
 /** カレンダーの行 */
 export function CalendarRows({ rounds }: { rounds: Round[] }) {
@@ -58,7 +58,7 @@ export function RoundBanner({ round, label, size = "text-[62px]" }: { round: Rou
           <T>決勝</T> <When ts={round.race} />
         </span>
       </div>
-      <DaysLeft ts={round.fp1} size={size} className="shrink-0 text-[17px] font-black" />
+      <DaysToStart round={round} size={size} className="text-[17px] font-black" />
     </section>
   );
 }

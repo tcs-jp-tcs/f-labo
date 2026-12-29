@@ -69,6 +69,21 @@ export function LocalDay({ day, style = "day" }: { day: number; style?: ClockSty
   return <Keep>{formatAt(day, "UTC", lang, style)}</Keep>;
 }
 
+/** 1戦の走り出し（金曜のフリー走行1）までの日数。決勝の日付と並ぶので、何までの日数かを上に書く */
+export function DaysToStart({ round, size, className }: { round: { round: number; fp1: number }; size: string; className?: string }) {
+  const { zone, now } = useTz();
+  return (
+    <span className="flex shrink-0 flex-col items-end gap-1">
+      {daysUntil(round.fp1, now, zone) > 0 && (
+        <span className="tzv text-sm font-bold text-fog">
+          <T>{round.round === 1 ? "開幕まで" : "フリー走行1まで"}</T>
+        </span>
+      )}
+      <DaysLeft ts={round.fp1} size={size} className={className} />
+    </span>
+  );
+}
+
 /** 「あと74日」。day は現地の日付、ts は瞬間 */
 export function DaysLeft({ ts, day, size, className = "" }: { ts?: number; day?: number; size: string; className?: string }) {
   const { zone, now } = useTz();
