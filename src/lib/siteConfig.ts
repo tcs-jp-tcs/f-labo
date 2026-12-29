@@ -9,9 +9,12 @@ export const SITE_NAME_EN = "F-LABO";
 /** サイトの正式な住所。canonical・hreflang・OG・sitemap・3Dの背景の文字はすべてここから取る */
 export const SITE_URL = "https://formula-labo.com";
 
-/** 前の住所。true にすると、ここに来た人を SITE_URL の同じページへ移す。formula-labo.com で表示を確かめてから true にする */
+/**
+ * 前の住所。ここに来た人を SITE_URL の同じページへ移す。formula-labo.com で表示を確かめてからオンにする。
+ * "off" = 移さない / "temporary" = 移す（307。すぐ戻せる）/ "permanent" = ずっと移す（308。ブラウザが覚えるので戻しにくい）
+ */
 export const OLD_HOST = "f-labo.vercel.app";
-export const REDIRECT_OLD_HOST = false;
+export const REDIRECT_OLD_HOST: "off" | "temporary" | "permanent" = "off";
 
 /** 「ピットガレージ」の呼び名。表示する言葉はすべてここから取る */
 export const GARAGE_NAME = {

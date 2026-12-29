@@ -13,13 +13,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // 前の住所（f-labo.vercel.app）から新しい住所の同じページへ。確認用のURLには効かない
-      ...(REDIRECT_OLD_HOST
+      ...(REDIRECT_OLD_HOST !== "off"
         ? [
             {
               source: "/:path*",
               has: [{ type: "host" as const, value: OLD_HOST.replaceAll(".", "\\.") }],
               destination: `${SITE_URL}/:path*`,
-              permanent: true,
+              permanent: REDIRECT_OLD_HOST === "permanent",
             },
           ]
         : []),
