@@ -7,7 +7,7 @@ import { SHOW_MUSEUM } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "ミュージアム F1の名車を3Dで見る",
-  description: "往年のF1マシンを、指で回して好きな角度から見られる3Dの展示室。セナとプロストが戦ったマクラーレン・ホンダ MP4/5、MP4/5B、フェラーリ641と、マンセルのウィリアムズFW14Bを展示中。",
+  description: "往年のF1マシンを、指で回して好きな角度から見られる3Dの展示室。セナとプロストが戦ったマクラーレン・ホンダ MP4/5、MP4/5B、フェラーリ641、マンセルのウィリアムズFW14B、シューマッハのベネトンB195を展示中。",
   alternates: { canonical: "/museum" },
 };
 

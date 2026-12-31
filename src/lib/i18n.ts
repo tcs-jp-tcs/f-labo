@@ -233,6 +233,21 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Mansell venceu nove corridas com ele, o primeiro piloto a vencer nove em uma temporada da F1. Garantiu seu primeiro título na 11ª etapa, na Hungria, com cinco corridas de antecedência.",
     "Mansell ganó nueve carreras con él, el primer piloto en lograr nueve en una temporada de F1. Aseguró su primer título en la 11.ª cita, en Hungría, con cinco carreras de antelación.",
   ],
+  "シューマッハが2年続けて王者になった車": [
+    "The car of Schumacher's second straight title",
+    "O carro do segundo título seguido de Schumacher",
+    "El coche del segundo título seguido de Schumacher",
+  ],
+  "チャンピオンの1番をつけたシューマッハが9勝、チームメートのハーバートが2勝。17戦11勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。": [
+    "Schumacher, carrying the champion's number 1, won nine races and his teammate Herbert won two. With 11 wins from 17 races, it took both the drivers' and constructors' titles.",
+    "Schumacher, com o número 1 de campeão, venceu nove corridas, e seu companheiro Herbert venceu duas. Com 11 vitórias em 17 corridas, conquistou os títulos de pilotos e de construtores.",
+    "Schumacher, con el número 1 de campeón, ganó nueve carreras y su compañero Herbert ganó dos. Con 11 victorias en 17 carreras, logró los títulos de pilotos y de constructores.",
+  ],
+  "たばこの広告が禁止された国では、銘柄の場所にチーム名の「BENETTON」を書いて走りました。展示しているのは、その1995年イギリスGPの姿です。": [
+    "In countries that banned tobacco advertising, the team name BENETTON replaced the brand. The car shown here is as it raced at the 1995 British Grand Prix.",
+    "Nos países que proibiam a publicidade de cigarro, o nome da equipe, BENETTON, ocupava o lugar da marca. O carro exposto está como correu no GP da Grã-Bretanha de 1995.",
+    "En los países que prohibían la publicidad de tabaco, el nombre del equipo, BENETTON, ocupaba el lugar de la marca. El coche expuesto está como corrió en el GP de Gran Bretaña de 1995.",
+  ],
   "フェラーリに移ったプロストの赤い1番": [
     "Prost's red number 1 after his move to Ferrari",
     "O número 1 vermelho de Prost na Ferrari",

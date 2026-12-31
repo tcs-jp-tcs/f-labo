@@ -11,6 +11,7 @@ import type { GarageCarInfo } from "./siteConfig";
  * - MP4/5B: Honda公式 global.honda/en/F1/machine/1990_McLarenHondaMP45B/、勝利数は Wikipedia「McLaren MP4/5」
  * - FW14B: ウィリアムズ公式 williamsf1.com「Nigel Mansell and the FW14B: An iconic duo」、排気量とタイトルは Wikipedia「Williams FW14」
  * - 641: ferrari.com/en-EN/formula1/f1-90、勝利数は Wikipedia「Ferrari 641」
+ * - B195: 勝敗の内訳とタイトルは Wikipedia「Benetton B195」（2027-01-01 に確認）、エンジンは Renault RS7 の 3.0L V10。排気量の細かい数字は資料で割れる（2998cc／3000cc）ので 3.0L と書く
  */
 export type Exhibit = {
   id: string;
@@ -25,8 +26,10 @@ export type Exhibit = {
   lead: string;
   engine: string;
   displacement: string;
-  /** その車でチームが勝った数（全16戦） */
+  /** その車でチームが勝った数 */
   wins: number;
+  /** その年のレースの数。書かなければ16 */
+  races?: number;
   story: string[];
 };
 
@@ -103,6 +106,24 @@ export const EXHIBITS: Exhibit[] = [
     story: [
       "コンピューターで車の高さを保つ「アクティブサスペンション」を積んだ車。16戦10勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。",
       "マンセルはこの車で9勝。1シーズンに9勝したのは、F1で初めてでした。5戦を残した第11戦ハンガリーで、初めてのチャンピオンを決めました。",
+    ],
+  },
+  {
+    id: "b195-schumacher",
+    year: 1995,
+    team: { ja: "ベネトン・ルノー", en: "Benetton Renault" },
+    driver: { ja: "ミハエル・シューマッハ", en: "Michael Schumacher" },
+    number: 1,
+    car: car("b195-schumacher", "B195"),
+    color: "#0f7fc4",
+    lead: "シューマッハが2年続けて王者になった車",
+    engine: "Renault RS7 V10",
+    displacement: "3.0L",
+    wins: 11,
+    races: 17,
+    story: [
+      "チャンピオンの1番をつけたシューマッハが9勝、チームメートのハーバートが2勝。17戦11勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。",
+      "たばこの広告が禁止された国では、銘柄の場所にチーム名の「BENETTON」を書いて走りました。展示しているのは、その1995年イギリスGPの姿です。",
     ],
   },
 ];

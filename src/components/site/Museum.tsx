@@ -190,7 +190,7 @@ export function MuseumExhibit({ id }: { id: string }) {
               <Keep>{e.displacement}</Keep>
             </Fact>
             <Fact label="この車の優勝">
-              <Keep>{lang === "ja" ? `16戦${e.wins}勝` : `${e.wins} / 16`}</Keep>
+              <Keep>{lang === "ja" ? `${e.races ?? 16}戦${e.wins}勝` : `${e.wins} / ${e.races ?? 16}`}</Keep>
             </Fact>
           </dl>
         </div>
