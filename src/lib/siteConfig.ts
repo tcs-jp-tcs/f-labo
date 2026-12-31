@@ -14,7 +14,7 @@ export const SITE_URL = "https://formula-labo.com";
  * "off" = 移さない / "temporary" = 移す（307。すぐ戻せる）/ "permanent" = ずっと移す（308。ブラウザが覚えるので戻しにくい）
  */
 export const OLD_HOST = "f-labo.vercel.app";
-export const REDIRECT_OLD_HOST: "off" | "temporary" | "permanent" = "off";
+export const REDIRECT_OLD_HOST: "off" | "temporary" | "permanent" = "temporary";
 
 /** 「ピットガレージ」の呼び名。表示する言葉はすべてここから取る */
 export const GARAGE_NAME = {
