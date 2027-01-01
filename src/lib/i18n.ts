@@ -213,7 +213,7 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
   "6速セミオートマ": ["6-speed semi-automatic", "Semiautomático, 6 marchas", "Semiautomática, 6 marchas"],
   "7速セミオートマ": ["7-speed semi-automatic", "Semiautomático, 7 marchas", "Semiautomática, 7 marchas"],
   コンストラクターランキング: ["Constructors' standings", "Classificação de construtores", "Clasificación de constructores"],
-  乗ったドライバーと成績: ["Drivers and results", "Pilotos e resultados", "Pilotos y resultados"],
+  ドライバーと成績: ["Drivers and results", "Pilotos e resultados", "Pilotos y resultados"],
   ドライバーズランキング: ["Drivers' standings", "Classificação de pilotos", "Clasificación de pilotos"],
   表彰台: ["Podiums", "Pódios", "Podios"],
   ポール: ["Poles", "Poles", "Poles"],

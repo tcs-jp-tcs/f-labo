@@ -337,7 +337,7 @@ export function MuseumExhibit({ id }: { id: string }) {
           </div>
         </div>
         <section className="bg-white text-ink lg:mt-3">
-          <Heading title="乗ったドライバーと成績" />
+          <Heading title="ドライバーと成績" />
           <Drivers season={season} color={e.color} />
         </section>
         <section className="bg-white text-ink lg:mt-3">
