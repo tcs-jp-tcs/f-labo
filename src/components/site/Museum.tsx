@@ -5,10 +5,11 @@ import { useMemo } from "react";
 import { useLang } from "@/components/LangProvider";
 import HALL from "@/data/museumHall.json";
 import { EXHIBITS, exhibitById, exhibitCutout, exhibitThumb, type Exhibit } from "@/lib/museum";
+import { PLACES, SEASONS, parseResult, tally, type Season } from "@/lib/museumResults";
 import { Heading, PageTitle } from "./Blocks";
 import GarageCar from "./GarageCar";
 import { WRAP } from "./layoutClass";
-import { Keep, Name, T } from "./Text";
+import { Keep, Name, Place, T } from "./Text";
 
 /* eslint-disable @next/next/no-img-element -- 大きさを合わせて書き出してある小さな画像なので、そのまま配る */
 
@@ -102,12 +103,130 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
+const surname = (d: { ja: string; en: string }) => ({ ja: d.ja.split("・").pop()!, en: d.en.split(" ").pop()! });
+
+/** 年間順位。1位は「年間王者」 */
+function Rank({ n }: { n: number }) {
+  const { lang } = useLang();
+  return n === 1 ? <T>年間王者</T> : <Keep>{lang === "ja" ? `${n}位` : `P${n}`}</Keep>;
+}
+
+/** 乗った2人の、その年の成績。この車のドライバーが上 */
+function Drivers({ season, color }: { season: Season; color: string }) {
+  return (
+    <ul className="lg:grid lg:grid-cols-2">
+      {season.drivers.map((d) => {
+        const t = tally(d.results);
+        const cells: [string, React.ReactNode][] = [
+          ["優勝", t.wins],
+          ["表彰台", t.podiums],
+          ["ポール", t.poles],
+          ["ポイント", d.points],
+        ];
+        return (
+          <li key={d.en} className="border-t border-line px-4 py-3 lg:even:border-s">
+            <div className="flex items-center gap-2.5">
+              <Keep className="num min-w-7 text-xl font-extrabold">
+                {d.number}
+              </Keep>
+              <span className="text-[18px] leading-tight font-black">
+                <Name ja={d.ja} en={d.en} />
+              </span>
+              <span className={`ms-auto shrink-0 text-[15px] font-black ${d.rank === 1 ? "px-2 py-1 text-white" : ""}`} style={d.rank === 1 ? { background: color } : undefined}>
+                {d.rank > 1 && (
+                  <span className="me-1.5 text-[13px] font-bold">
+                    <T>年間順位</T>
+                  </span>
+                )}
+                <Rank n={d.rank} />
+              </span>
+            </div>
+            <dl className="mt-2.5 grid grid-cols-4 text-center">
+              {cells.map(([label, v]) => (
+                <div key={label} className="flex flex-col-reverse border-s border-line first:border-s-0">
+                  <dt className="text-[13px] font-bold">
+                    <T>{label}</T>
+                  </dt>
+                  <dd>
+                    <Keep className="num text-[26px] leading-none font-extrabold">{v}</Keep>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function ResultCell({ r, color }: { r: string; color: string }) {
+  const { lang } = useLang();
+  const { pos, pole } = parseResult(r);
+  const n = Number(pos);
+  const win = n === 1;
+  return (
+    <td className={`border-s border-line px-1 py-2 text-center text-[15px] font-black ${win ? "text-white" : n <= 3 ? "bg-[#e3e3e8]" : ""}`} style={win ? { background: color } : undefined}>
+      {n ? <Keep>{lang === "ja" ? `${n}位` : n}</Keep> : <span className="text-[13px] font-bold"><T>{pos === "D" ? "失格" : "リタイア"}</T></span>}
+      {pole && <Keep className="num ms-1 text-[12px] font-bold">PP</Keep>}
+    </td>
+  );
+}
+
+/** 全レースの結果。パソコンでは前半と後半を横に並べる */
+function Races({ season, color }: { season: Season; color: string }) {
+  const rounds = season.rounds.split(" ");
+  const results = season.drivers.map((d) => d.results.split(" "));
+  const half = Math.ceil(rounds.length / 2);
+  return (
+    <div className="lg:grid lg:grid-cols-2 lg:items-start">
+      {[0, half].map((from) => (
+        <table key={from} className="w-full table-fixed border-b border-line lg:even:border-s">
+          <colgroup>
+            <col className="w-[44%]" />
+            <col span={2} />
+          </colgroup>
+          <thead className={from ? "max-lg:sr-only" : ""}>
+            <tr className="bg-panel text-[13px] text-white">
+              <th scope="col" className="px-4 py-2 text-start">
+                <T>レース</T>
+              </th>
+              {season.drivers.map((d) => (
+                <th key={d.en} scope="col" className="px-1 py-2">
+                  <Name {...surname(d)} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rounds.slice(from, from + half).map((code, i) => (
+              <tr key={code} className="border-t border-line">
+                <th scope="row" className="px-4 py-2 text-start text-[15px] leading-tight font-bold">
+                  <Keep className="num me-2 inline-block w-5 text-end">{from + i + 1}</Keep>
+                  <Place {...PLACES[code]} />
+                </th>
+                {results.map((r, k) => (
+                  <ResultCell key={k} r={r[from + i]} color={color} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </div>
+  );
+}
+
 /** 1台の展示。下の小さな写真で、ほかの車へすぐ移れる */
 export function MuseumExhibit({ id }: { id: string }) {
   const { lang } = useLang();
   const e = exhibitById(id);
   const poster = useMemo(() => (e ? { src: exhibitCutout(e), from: takeOff(e.id) } : undefined), [e]);
   if (!e) return null;
+  const season: Season = SEASONS[e.id];
+  const races = season.rounds.split(" ").length;
+  const wins = season.drivers.reduce((sum, d) => sum + tally(d.results).wins, 0);
+  const { maker, model, layout, displacement, power } = e.engine;
   return (
     <>
       <PageTitle
@@ -180,20 +299,55 @@ export function MuseumExhibit({ id }: { id: string }) {
             </div>
           </div>
           <dl className="border-b border-line lg:border-s lg:border-b-0">
-            <Fact label="カーナンバー">
-              <Keep className="num text-2xl leading-none">{e.number}</Keep>
+            <Fact label="走った年">
+              <Keep>{lang === "ja" ? `${e.year}年` : e.year}</Keep>
             </Fact>
             <Fact label="エンジン">
-              <Keep>{e.engine}</Keep>
+              <Name ja={maker.ja} en={maker.en} />
+              {model && <Keep className="ms-1.5">{model}</Keep>}
+            </Fact>
+            <Fact label="エンジンの形">
+              <T>{layout}</T>
             </Fact>
             <Fact label="排気量">
-              <Keep>{e.displacement}</Keep>
+              <Keep>{displacement}</Keep>
+            </Fact>
+            {power && (
+              <Fact label="馬力">
+                <Keep>
+                  {lang === "ja"
+                    ? `${power.note === "約" ? "約" : ""}${power.hp}馬力${power.note === "以上" ? "以上" : ""}`
+                    : `${power.note === "約" ? "~" : ""}${power.hp}${power.note === "以上" ? "+" : ""} hp`}
+                </Keep>
+              </Fact>
+            )}
+            <Fact label="変速機">
+              <T>{e.gearbox}</T>
             </Fact>
             <Fact label="この車の優勝">
-              <Keep>{lang === "ja" ? `${e.races ?? 16}戦${e.wins}勝` : `${e.wins} / ${e.races ?? 16}`}</Keep>
+              <Keep>{lang === "ja" ? `${races}戦${wins}勝` : `${wins} / ${races}`}</Keep>
+            </Fact>
+            <Fact label="チームの年間順位">
+              <Rank n={season.teamRank} />
             </Fact>
           </dl>
         </div>
+        <section className="bg-white text-ink lg:mt-3">
+          <Heading title="乗ったドライバーと成績" />
+          <Drivers season={season} color={e.color} />
+        </section>
+        <section className="bg-white text-ink lg:mt-3">
+          <Heading title="全レースの結果" />
+          <Races season={season} color={e.color} />
+          <p className="px-4 py-3 text-[13px] leading-relaxed">
+            <T>PPはポールポジション（予選1位でのスタート）。</T>
+            {season.best11 && (
+              <span className="block">
+                <T>この年のドライバーのポイントは、良い成績の11戦ぶんだけを数えるきまりでした。</T>
+              </span>
+            )}
+          </p>
+        </section>
       </div>
     </>
   );

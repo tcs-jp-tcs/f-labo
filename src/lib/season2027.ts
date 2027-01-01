@@ -91,6 +91,14 @@ export const PLACE_PT_ES: Record<string, readonly [string, string]> = {
   "Mexico City": ["Cidade do México", "Ciudad de México"],
   "Barcelona-Catalunya": ["Barcelona-Catalunha", "Barcelona-Cataluña"],
   Malaysia: ["Malásia", "Malasia"],
+  // ミュージアムの昔のレース
+  Argentina: ["Argentina", "Argentina"],
+  Europe: ["Europa", "Europa"],
+  France: ["França", "Francia"],
+  Germany: ["Alemanha", "Alemania"],
+  Pacific: ["Pacífico", "Pacífico"],
+  "San Marino": ["San Marino", "San Marino"],
+  "South Africa": ["África do Sul", "Sudáfrica"],
 };
 
 /** データの中の「〇〇GP」→ 開催地の名前（2027年に無いものだけ足す） */
