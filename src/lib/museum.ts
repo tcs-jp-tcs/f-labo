@@ -13,6 +13,8 @@ import type { GarageCarInfo } from "./siteConfig";
  * - FW14B: ウィリアムズ公式 williamsf1.com「Nigel Mansell and the FW14B: An iconic duo」、排気量とタイトルは Wikipedia「Williams FW14」
  * - 641: ferrari.com/en-EN/formula1/f1-90、勝利数は Wikipedia「Ferrari 641」
  * - B195: 勝敗の内訳とタイトルは Wikipedia「Benetton B195」（2027-01-01 に確認）、エンジンは Renault RS7 の 3.0L V10。排気量の細かい数字は資料で割れる（2998cc／3000cc）ので 3.0L と書く
+ * - RB19: 22戦21勝・勝率・10連勝・シンガポールは formula1.com「IN NUMBERS: The remarkable records …」（2023-12-14）、パワーユニットと排気量は
+ *   Honda公式 global.honda/en/F1/machine/2023_RedBullRB19/（2027-01-01 に確認）。馬力は公表されず、資料で割れるので書かない
  * - 馬力: Honda公式（MP4/5・MP4/5B）、ferrari.com（641）、ジンスハイム技術博物館 sinsheim.technik-museum.de（B195、約700馬力）。
  *   FW14B は資料によって700〜800馬力と割れるので書かない
  * - 変速機: Honda公式、ferrari.com、Wikipedia の各車のページ。FW14B のエンジンは RS3C で始まり、途中から RS4（f1technical.net）
@@ -34,12 +36,12 @@ export type Exhibit = {
     /** エンジンの型式。公式の資料で決められないときは書かない */
     model?: string;
     /** 形。「V型10気筒」 */
-    layout: "V型10気筒" | "V型12気筒";
+    layout: "V型10気筒" | "V型12気筒" | "V型6気筒ターボ";
     displacement: string;
     /** 馬力。資料で割れるときは書かない */
     power?: { hp: number; note?: "約" | "以上" };
   };
-  gearbox: "6速マニュアル" | "6速セミオートマ" | "7速セミオートマ";
+  gearbox: "6速マニュアル" | "6速セミオートマ" | "7速セミオートマ" | "8速セミオートマ";
   story: string[];
 };
 
@@ -132,6 +134,23 @@ export const EXHIBITS: Exhibit[] = [
     story: [
       "チャンピオンの1番をつけたシューマッハが9勝、チームメートのハーバートが2勝。17戦11勝で、ドライバーとコンストラクターズの両方のタイトルを取りました。",
       "展示しているのは、1995年イギリスGPの姿です。",
+    ],
+  },
+  {
+    id: "rb19-verstappen",
+    year: 2023,
+    team: { ja: "レッドブル", en: "Red Bull Racing" },
+    driver: { ja: "マックス・フェルスタッペン", en: "Max Verstappen" },
+    number: 1,
+    car: car("rb19-verstappen", "RB19"),
+    color: "#1b2a5c",
+    lead: "22戦21勝。F1の勝率の新記録を作った車",
+    engine: { maker: HONDA, model: "RBPTH001", layout: "V型6気筒ターボ", displacement: "1.6L" },
+    gearbox: "8速セミオートマ",
+    story: [
+      "2023年の22戦で21勝。勝率は95%をこえ、1988年にマクラーレンMP4/4が作った記録（16戦15勝）を抜いて、1シーズンのF1新記録になりました。勝てなかったのは第15戦シンガポールだけです。",
+      "フェルスタッペンはこの車で、1シーズン最多の19勝。マイアミからイタリアまでの10連勝も新記録でした。チームメートのペレスが2勝しています。",
+      "展示しているのは、2023年オーストリアGPの姿です。",
     ],
   },
 ];

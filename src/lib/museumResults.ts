@@ -4,6 +4,8 @@
  *
  * 出どころ（2027-01-01 に確認）: 各レースの順位とポールは Wikipedia の車のページの成績表と、
  * 過去の全結果のデータ api.jolpi.ca の2つで一致を確認。ポイントと年間順位は formula1.com の年間順位表。
+ * 2023年のポイントは、スプリント（土曜の短いレース）のぶんも入った数字。スプリントの順位は results に入れない。
+ * 2023年ベルギーは、予選最速のフェルスタッペンが5グリッド降格で6番手から。ポールはルクレール（formula1.com のスターティンググリッド）。
  * 1989年と1990年は良い成績の11戦ぶんだけを数えるきまりで、ポイントは数えたあとの数字。
  */
 export type SeasonDriver = {
@@ -27,9 +29,13 @@ export type Season = {
 
 /** GP の略号 → 名前 */
 export const PLACES: Record<string, { ja: string; en: string }> = {
+  ABU: { ja: "アブダビ", en: "Abu Dhabi" },
   ARG: { ja: "アルゼンチン", en: "Argentina" },
   AUS: { ja: "オーストラリア", en: "Australia" },
+  AUT: { ja: "オーストリア", en: "Austria" },
+  AZE: { ja: "アゼルバイジャン", en: "Azerbaijan" },
   BEL: { ja: "ベルギー", en: "Belgium" },
+  BHR: { ja: "バーレーン", en: "Bahrain" },
   BRA: { ja: "ブラジル", en: "Brazil" },
   CAN: { ja: "カナダ", en: "Canada" },
   ESP: { ja: "スペイン", en: "Spain" },
@@ -40,11 +46,19 @@ export const PLACES: Record<string, { ja: string; en: string }> = {
   HUN: { ja: "ハンガリー", en: "Hungary" },
   ITA: { ja: "イタリア", en: "Italy" },
   JPN: { ja: "日本", en: "Japan" },
+  LVG: { ja: "ラスベガス", en: "Las Vegas" },
   MEX: { ja: "メキシコ", en: "Mexico" },
+  MIA: { ja: "マイアミ", en: "Miami" },
   MON: { ja: "モナコ", en: "Monaco" },
+  MXC: { ja: "メキシコシティ", en: "Mexico City" },
+  NED: { ja: "オランダ", en: "Netherlands" },
   PAC: { ja: "パシフィック", en: "Pacific" },
   POR: { ja: "ポルトガル", en: "Portugal" },
+  QAT: { ja: "カタール", en: "Qatar" },
   RSA: { ja: "南アフリカ", en: "South Africa" },
+  SAP: { ja: "サンパウロ", en: "São Paulo" },
+  SAU: { ja: "サウジアラビア", en: "Saudi Arabia" },
+  SIN: { ja: "シンガポール", en: "Singapore" },
   SMR: { ja: "サンマリノ", en: "San Marino" },
   USA: { ja: "アメリカ", en: "United States" },
 };
@@ -93,6 +107,14 @@ export const SEASONS = {
     drivers: [
       { ja: "ミハエル・シューマッハ", en: "Michael Schumacher", number: 1, rank: 1, points: 102, results: "1 3 Rp 1p 1 5p 1 R 1 11 1 R 2 1 1 1p R" },
       { ja: "ジョニー・ハーバート", en: "Johnny Herbert", number: 2, rank: 4, points: 45, results: "R 4 7 2 4 R R 1 4 4 7 1 7 5 6 3 R" },
+    ],
+  },
+  "rb19-verstappen": {
+    rounds: "BHR SAU AUS AZE MIA MON ESP CAN AUT GBR HUN BEL NED ITA SIN JPN QAT USA MXC SAP LVG ABU",
+    teamRank: 1,
+    drivers: [
+      { ja: "マックス・フェルスタッペン", en: "Max Verstappen", number: 1, rank: 1, points: 575, results: "1p 2 1p 2 1 1p 1p 1p 1p 1p 1 1 1p 1 5 1p 1p 1 1 1p 1 1p" },
+      { ja: "セルジオ・ペレス", en: "Sergio Pérez", number: 11, rank: 2, points: 285, results: "2 1p 5 1 2p 16 4 6 3 6 3 2 4 2 8 R 10 4 R 4 3 4" },
     ],
   },
 } as const satisfies Record<string, Season>;

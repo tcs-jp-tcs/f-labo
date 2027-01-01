@@ -31,10 +31,26 @@ function Thumb({ e, className = "" }: { e: Exhibit; className?: string }) {
 let tapped: { id: string; at: DOMRect; time: number } | null = null;
 const takeOff = (id: string) => () => (tapped?.id === id && performance.now() - tapped.time < 4000 ? tapped.at : null);
 
+/** 台の横のせまい所に入らない長い名前だけ、名と姓の間で折り返す */
+function WrapName({ ja, en }: { ja: string; en: string }) {
+  const { lang } = useLang();
+  const parts = lang === "ja" ? ja.split(/(?<=・)/) : en.split(/(?<= )/);
+  return (
+    <Keep>
+      {parts.map((p) => (
+        <span key={p} className="inline-block whitespace-pre">
+          {p}
+        </span>
+      ))}
+    </Keep>
+  );
+}
+
 type HallView = (typeof HALL)["sp"];
 
 /** ホールの1枚絵の上に、車ごとの押せる場所と名札を重ねる。位置は絵と一緒に書き出した割合（%） */
 function Hall({ src, view, wide, className }: { src: string; view: HallView; wide: boolean; className: string }) {
+  const front = Math.max(...view.cars.map((c) => c.base[2])); // いちばん手前の台の下のはし
   return (
     <div className={`relative mx-auto w-full overflow-hidden ${className}`} style={{ aspectRatio: 1 / view.aspect }}>
       <img src={src} alt="" loading="lazy" className="absolute inset-0 size-full" />
@@ -46,9 +62,15 @@ function Hall({ src, view, wide, className }: { src: string; view: HallView; wid
         const box = { left: `${x0}%`, top: `${y0}%`, width: `${x1 - x0}%`, height: `${y1 - y0}%` };
         const toLeft = left > 100 - right; // 台の空いている側に名札を置く
         const tag: React.CSSProperties = wide
-          ? { left: `${left + (right - left) * (i ? 0.5 : 0.4)}%`, top: `${bottom + 0.8}%`, transform: "translateX(-50%)", textAlign: "center" }
+          ? {
+              left: `${(left + right) / 2}%`,
+              textAlign: "center",
+              // 奥の列は、手前の台に重ならないように車の上へ。手前の列は台の下へ
+              ...(bottom < front - 5 ? { top: `${y0 - 1}%`, transform: "translate(-50%, -100%)" } : { bottom: "0.5%", transform: "translateX(-50%)" }),
+            }
           : {
               top: `${y0 + (bottom - y0) * (i === EXHIBITS.length - 1 ? 0.42 : 0.21)}%`, // 次の車の羽根にかからない高さ
+              maxWidth: `${(toLeft ? left : 100 - right) - 1}%`,
               ...(toLeft ? { right: `${100 - left + 0.5}%`, textAlign: "right" } : { left: `${right + 0.5}%`, textAlign: "left" }),
             };
         return (
@@ -66,13 +88,13 @@ function Hall({ src, view, wide, className }: { src: string; view: HallView; wid
               className="pointer-events-auto absolute rounded-[50%] transition group-hover:bg-[radial-gradient(closest-side,rgb(255_255_255/.28),transparent)] group-focus-visible:outline-3 group-focus-visible:outline-white"
               style={box}
             />
-            <span className="pointer-events-auto absolute flex flex-col leading-tight font-black whitespace-nowrap" style={tag}>
-              <Keep className="num text-[13px] text-[#c9c9cf] md:text-[11px] lg:text-[14px]">
+            <span className="pointer-events-auto absolute flex flex-col leading-tight font-black whitespace-nowrap md:max-lg:leading-none" style={tag}>
+              <Keep className="num text-[13px] text-[#c9c9cf] md:text-[10px] lg:text-[14px]">
                 {e.year} #{e.number}
               </Keep>
-              <Keep className="num text-[27px] leading-none font-extrabold group-hover:underline md:text-[20px] lg:text-[30px]">{e.car.name}</Keep>
-              <span className="mt-0.5 text-[12.5px] md:text-[11px] lg:text-[14px]">
-                <Name ja={e.driver.ja} en={e.driver.en} />
+              <Keep className="num text-[27px] leading-none font-extrabold group-hover:underline md:text-[17px] lg:text-[30px]">{e.car.name}</Keep>
+              <span className={`mt-0.5 text-[12.5px] md:text-[11px] lg:text-[14px] ${wide ? "" : "whitespace-normal"}`}>
+                {wide ? <Name ja={e.driver.ja} en={e.driver.en} /> : <WrapName {...e.driver} />}
               </span>
             </span>
           </Link>
@@ -194,7 +216,7 @@ function Races({ season, color }: { season: Season; color: string }) {
                 <T>レース</T>
               </th>
               {season.drivers.map((d) => (
-                <th key={d.en} scope="col" className="px-1 py-2">
+                <th key={d.en} scope="col" className="py-2 tracking-tighter whitespace-nowrap max-[350px]:text-[11px]">
                   <Name {...surname(d)} />
                 </th>
               ))}
@@ -203,7 +225,7 @@ function Races({ season, color }: { season: Season; color: string }) {
           <tbody>
             {rounds.slice(from, from + half).map((code, i) => (
               <tr key={code} className="border-t border-line">
-                <th scope="row" className="py-2 ps-3 pe-1 text-start text-[15px] leading-tight font-bold lg:ps-4">
+                <th scope="row" className="py-2 ps-3 pe-1 text-start text-[15px] leading-tight font-bold max-[380px]:ps-1.5 max-[380px]:text-[14px] lg:ps-4">
                   <Keep className="num me-1.5 inline-block w-5 text-end">{from + i + 1}</Keep>
                   <Place {...PLACES[code]} />
                 </th>
