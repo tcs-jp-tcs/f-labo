@@ -105,7 +105,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 const surname = (d: { ja: string; en: string }) => ({ ja: d.ja.split("・").pop()!, en: d.en.split(" ").pop()! });
 
-/** ドライバーランキングの順位。1位は「年間王者」 */
+/** ドライバーズランキングの順位。1位は「年間王者」 */
 function Rank({ n }: { n: number }) {
   const { lang } = useLang();
   return n === 1 ? <T>年間王者</T> : <Keep>{lang === "ja" ? `${n}位` : `P${n}`}</Keep>;
@@ -135,7 +135,7 @@ function Drivers({ season, color }: { season: Season; color: string }) {
               <span className={`ms-auto shrink-0 text-end text-[15px] font-black ${d.rank === 1 ? "px-2 py-1 text-white" : ""}`} style={d.rank === 1 ? { background: color } : undefined}>
                 {d.rank > 1 && (
                   <span className="block text-[12px] leading-tight font-bold">
-                    <T>ドライバーランキング</T>
+                    <T>ドライバーズランキング</T>
                   </span>
                 )}
                 <Rank n={d.rank} />
@@ -298,39 +298,41 @@ export function MuseumExhibit({ id }: { id: string }) {
               ))}
             </div>
           </div>
-          <dl className="border-b border-line lg:border-s lg:border-b-0">
-            <Fact label="参戦シーズン">
+          <div className="border-b border-line lg:border-s lg:border-b-0">
+            <p className="border-t border-line px-4 py-2.5 text-xl font-black lg:border-t-0 lg:pt-4">
               <Keep>{lang === "ja" ? `${e.year}年` : e.year}</Keep>
-            </Fact>
-            <Fact label="エンジン">
-              <Name ja={maker.ja} en={maker.en} />
-              {model && <Keep className="ms-1.5">{model}</Keep>}
-            </Fact>
-            <Fact label="エンジンの形">
-              <T>{layout}</T>
-            </Fact>
-            <Fact label="排気量">
-              <Keep>{displacement}</Keep>
-            </Fact>
-            {power && (
-              <Fact label="馬力">
-                <Keep>
-                  {lang === "ja"
-                    ? `${power.note === "約" ? "約" : ""}${power.hp}馬力${power.note === "以上" ? "以上" : ""}`
-                    : `${power.note === "約" ? "~" : ""}${power.hp}${power.note === "以上" ? "+" : ""} hp`}
-                </Keep>
+            </p>
+            <dl>
+              <Fact label="エンジン">
+                <Name ja={maker.ja} en={maker.en} />
+                {model && <Keep className="ms-1.5">{model}</Keep>}
               </Fact>
-            )}
-            <Fact label="変速機">
-              <T>{e.gearbox}</T>
-            </Fact>
-            <Fact label="この車の優勝">
-              <Keep>{lang === "ja" ? `${races}戦${wins}勝` : `${wins} / ${races}`}</Keep>
-            </Fact>
-            <Fact label="コンストラクターランキング">
-              <Keep>{lang === "ja" ? `${season.teamRank}位` : `P${season.teamRank}`}</Keep>
-            </Fact>
-          </dl>
+              <Fact label="エンジンの形">
+                <T>{layout}</T>
+              </Fact>
+              <Fact label="排気量">
+                <Keep>{displacement}</Keep>
+              </Fact>
+              {power && (
+                <Fact label="馬力">
+                  <Keep>
+                    {lang === "ja"
+                      ? `${power.note === "約" ? "約" : ""}${power.hp}馬力${power.note === "以上" ? "以上" : ""}`
+                      : `${power.note === "約" ? "~" : ""}${power.hp}${power.note === "以上" ? "+" : ""} hp`}
+                  </Keep>
+                </Fact>
+              )}
+              <Fact label="変速機">
+                <T>{e.gearbox}</T>
+              </Fact>
+              <Fact label="この車の優勝">
+                <Keep>{lang === "ja" ? `${races}戦${wins}勝` : `${wins} / ${races}`}</Keep>
+              </Fact>
+              <Fact label="コンストラクターランキング">
+                <Keep>{lang === "ja" ? `${season.teamRank}位` : `P${season.teamRank}`}</Keep>
+              </Fact>
+            </dl>
+          </div>
         </div>
         <section className="bg-white text-ink lg:mt-3">
           <Heading title="乗ったドライバーと成績" />
