@@ -201,8 +201,8 @@ function Races({ season, color }: { season: Season; color: string }) {
           <tbody>
             {rounds.slice(from, from + half).map((code, i) => (
               <tr key={code} className="border-t border-line">
-                <th scope="row" className="px-4 py-2 text-start text-[15px] leading-tight font-bold">
-                  <Keep className="num me-2 inline-block w-5 text-end">{from + i + 1}</Keep>
+                <th scope="row" className="py-2 ps-3 pe-1 text-start text-[15px] leading-tight font-bold lg:ps-4">
+                  <Keep className="num me-1.5 inline-block w-5 text-end">{from + i + 1}</Keep>
                   <Place {...PLACES[code]} />
                 </th>
                 {results.map((r, k) => (
