@@ -305,11 +305,11 @@ export function MuseumExhibit({ id }: { id: string }) {
               <Keep>{lang === "ja" ? `${e.year}年` : e.year}</Keep>
             </p>
             <dl>
-              <Fact label="エンジン">
+              <Fact label="パワーユニット">
                 <Name ja={maker.ja} en={maker.en} />
                 {model && <Keep className="ms-1.5">{model}</Keep>}
               </Fact>
-              <Fact label="エンジンの形">
+              <Fact label="パワーユニットの形">
                 <T>{layout}</T>
               </Fact>
               <Fact label="排気量">

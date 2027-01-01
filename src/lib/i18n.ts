@@ -193,11 +193,7 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Número",
     "Número",
   ],
-  "エンジン": [
-    "Engine",
-    "Motor",
-    "Motor",
-  ],
+  パワーユニット: ["Power unit", "Unidade de potência", "Unidad de potencia"],
   "排気量": [
     "Displacement",
     "Cilindrada",
@@ -208,7 +204,7 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Vitórias deste carro",
     "Victorias de este coche",
   ],
-  エンジンの形: ["Engine layout", "Configuração", "Configuración"],
+  パワーユニットの形: ["Power unit layout", "Configuração", "Configuración"],
   V型10気筒: ["V10", "V10", "V10"],
   V型12気筒: ["V12", "V12", "V12"],
   馬力: ["Power", "Potência", "Potencia"],
