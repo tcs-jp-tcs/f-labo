@@ -105,7 +105,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 const surname = (d: { ja: string; en: string }) => ({ ja: d.ja.split("・").pop()!, en: d.en.split(" ").pop()! });
 
-/** 年間順位。1位は「年間王者」 */
+/** ドライバーランキングの順位。1位は「年間王者」 */
 function Rank({ n }: { n: number }) {
   const { lang } = useLang();
   return n === 1 ? <T>年間王者</T> : <Keep>{lang === "ja" ? `${n}位` : `P${n}`}</Keep>;
@@ -132,10 +132,10 @@ function Drivers({ season, color }: { season: Season; color: string }) {
               <span className="text-[18px] leading-tight font-black">
                 <Name ja={d.ja} en={d.en} />
               </span>
-              <span className={`ms-auto shrink-0 text-[15px] font-black ${d.rank === 1 ? "px-2 py-1 text-white" : ""}`} style={d.rank === 1 ? { background: color } : undefined}>
+              <span className={`ms-auto shrink-0 text-end text-[15px] font-black ${d.rank === 1 ? "px-2 py-1 text-white" : ""}`} style={d.rank === 1 ? { background: color } : undefined}>
                 {d.rank > 1 && (
-                  <span className="me-1.5 text-[13px] font-bold">
-                    <T>年間順位</T>
+                  <span className="block text-[12px] leading-tight font-bold">
+                    <T>ドライバーランキング</T>
                   </span>
                 )}
                 <Rank n={d.rank} />
@@ -299,7 +299,7 @@ export function MuseumExhibit({ id }: { id: string }) {
             </div>
           </div>
           <dl className="border-b border-line lg:border-s lg:border-b-0">
-            <Fact label="走った年">
+            <Fact label="参戦シーズン">
               <Keep>{lang === "ja" ? `${e.year}年` : e.year}</Keep>
             </Fact>
             <Fact label="エンジン">
@@ -327,8 +327,8 @@ export function MuseumExhibit({ id }: { id: string }) {
             <Fact label="この車の優勝">
               <Keep>{lang === "ja" ? `${races}戦${wins}勝` : `${wins} / ${races}`}</Keep>
             </Fact>
-            <Fact label="チームの年間順位">
-              <Rank n={season.teamRank} />
+            <Fact label="コンストラクターランキング">
+              <Keep>{lang === "ja" ? `${season.teamRank}位` : `P${season.teamRank}`}</Keep>
             </Fact>
           </dl>
         </div>
