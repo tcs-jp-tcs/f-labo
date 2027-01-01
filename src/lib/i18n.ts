@@ -178,10 +178,10 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Preparando o 3D",
     "Preparando el 3D",
   ],
-  "なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。たばこの広告は入れていません。": [
-    "Drag to rotate. Hand-made 3D by F-LABO, not an official team or F1 product. Tobacco advertising is left out.",
-    "Arraste para girar. 3D feito à mão pela F-LABO, não é um produto oficial das equipes nem da F1. Sem publicidade de cigarro.",
-    "Arrastra para girar. 3D hecho a mano por F-LABO; no es un producto oficial de los equipos ni de la F1. Sin publicidad de tabaco.",
+  "なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。": [
+    "Drag to rotate. Hand-made 3D by F-LABO, not an official team or F1 product.",
+    "Arraste para girar. 3D feito à mão pela F-LABO, não é um produto oficial das equipes nem da F1.",
+    "Arrastra para girar. 3D hecho a mano por F-LABO; no es un producto oficial de los equipos ni de la F1.",
   ],
   "この車のこと": [
     "About this car",
@@ -266,10 +266,10 @@ const D: Record<string, readonly [en: string, pt: string, es: string]> = {
     "Schumacher, com o número 1 de campeão, venceu nove corridas, e seu companheiro Herbert venceu duas. Com 11 vitórias em 17 corridas, conquistou os títulos de pilotos e de construtores.",
     "Schumacher, con el número 1 de campeón, ganó nueve carreras y su compañero Herbert ganó dos. Con 11 victorias en 17 carreras, logró los títulos de pilotos y de constructores.",
   ],
-  "たばこの広告が禁止された国では、銘柄の場所にチーム名の「BENETTON」を書いて走りました。展示しているのは、その1995年イギリスGPの姿です。": [
-    "In countries that banned tobacco advertising, the team name BENETTON replaced the brand. The car shown here is as it raced at the 1995 British Grand Prix.",
-    "Nos países que proibiam a publicidade de cigarro, o nome da equipe, BENETTON, ocupava o lugar da marca. O carro exposto está como correu no GP da Grã-Bretanha de 1995.",
-    "En los países que prohibían la publicidad de tabaco, el nombre del equipo, BENETTON, ocupaba el lugar de la marca. El coche expuesto está como corrió en el GP de Gran Bretaña de 1995.",
+  "展示しているのは、1995年イギリスGPの姿です。": [
+    "The car shown here is as it raced at the 1995 British Grand Prix.",
+    "O carro exposto está como correu no GP da Grã-Bretanha de 1995.",
+    "El coche expuesto está como corrió en el GP de Gran Bretaña de 1995.",
   ],
   "フェラーリに移ったプロストの赤い1番": [
     "Prost's red number 1 after his move to Ferrari",

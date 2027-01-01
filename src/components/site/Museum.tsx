@@ -262,7 +262,7 @@ export function MuseumExhibit({ id }: { id: string }) {
             loadingText="3Dを用意しています"
             height="h-[min(56svh,420px)] lg:h-[min(70svh,680px)]"
             poster={poster}
-            note="なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。たばこの広告は入れていません。"
+            note="なぞると回ります。Fラボの手作り3Dで、チームやF1の公式のものではありません。"
           />
           <nav className="grid auto-cols-fr grid-flow-col gap-0.5 bg-ink">
             {EXHIBITS.map((x) => {
