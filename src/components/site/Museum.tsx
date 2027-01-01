@@ -131,15 +131,17 @@ function Drivers({ season, color }: { season: Season; color: string }) {
               </Keep>
               <span className="text-[18px] leading-tight font-black">
                 <Name ja={d.ja} en={d.en} />
-              </span>
-              <span className={`ms-auto shrink-0 text-end text-[15px] font-black ${d.rank === 1 ? "px-2 py-1 text-white" : ""}`} style={d.rank === 1 ? { background: color } : undefined}>
                 {d.rank > 1 && (
-                  <span className="block text-[12px] leading-tight font-bold">
-                    <T>ドライバーズランキング</T>
+                  <span className="mt-1 block text-[14px] font-bold">
+                    <T>ドライバーズランキング</T> <Rank n={d.rank} />
                   </span>
                 )}
-                <Rank n={d.rank} />
               </span>
+              {d.rank === 1 && (
+                <span className="ms-auto shrink-0 px-2 py-1 text-[15px] font-black text-white" style={{ background: color }}>
+                  <Rank n={1} />
+                </span>
+              )}
             </div>
             <dl className="mt-2.5 grid grid-cols-4 text-center">
               {cells.map(([label, v]) => (
